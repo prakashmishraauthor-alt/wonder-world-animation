@@ -1,160 +1,1522 @@
-   <a href="#stories">Our stories</a>
-        <a href="#studio">The studio</a>
-        <a href="#series">Series</a>
-        <a href="#webseries">Webseries</a>
-        <a href="#anime">Anime</a>
-          <h1>Stories that make<br />the world feel <em>more wondrous.</em></h1>
-          <h1>Worlds beyond<br />your <em>imagination.</em></h1>
-            We dream up playful worlds and bring them to life through animation. Come along —
-            there’s always room for one more.
-            Original animation, bold characters, and stories made to stay with you. Find your
-            next favourite world.
-          <a class="button button--dark" href="#stories">Explore our stories <span aria-hidden="true">↘</span></a>
-          <a class="button button--dark" href="#series">Explore the worlds <span aria-hidden="true">↘</span></a>
-      <section class="featured page-wrap" id="stories">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Come on in</p>
-            <h2>Worlds worth <em>getting lost in.</em></h2>
-          </div>
-          <a class="text-link section-heading__link" href="#all-stories">See all stories <span aria-hidden="true">→</span></a>
-        </div>
-        <article class="series-feature">
-          <div class="series-feature__art" role="img" aria-label="Colorful fantasy forest at twilight">
-            <div class="series-orb"></div>
-            <div class="series-moon"></div>
-            <div class="series-tree series-tree--one"></div>
-            <div class="series-tree series-tree--two"></div>
-            <div class="series-tree series-tree--three"></div>
-            <div class="series-path"></div>
-            <span class="series-art-label">A WONDER WORLD ORIGINAL</span>
-            <span class="series-art-title">Mira &amp;<br />the Moon Garden</span>
-            <span class="series-art-stamp">NEW<br /><b>EPISODES</b></span>
-          </div>
-          <div class="series-feature__content">
-            <p class="eyebrow"><span class="eyebrow__dot"></span> Featured series</p>
-            <h3>A little courage<br />goes a long way.</h3>
-            <p>
-              When Mira finds a secret garden that only blooms at night, every visit brings a
-              new friend, a tiny mystery, and a reason to be brave.
-            </p>
-            <div class="series-meta"><span>✦ Ages 6+</span><span>◷ 8 episodes</span><span>♡ Family-friendly</span></div>
-            <a class="button button--lime" href="#all-stories">Step into the garden <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </section>
-      <section class="story-shelf page-wrap" id="all-stories">
-        <div class="shelf-heading">
-          <div>
-            <p class="eyebrow">A few more favourites</p>
-            <h2>Little stories, <em>big feelings.</em></h2>
-          </div>
-          <div class="shelf-controls" aria-label="Story card controls">
-            <button type="button" class="shelf-arrow" data-scroll="left" aria-label="Scroll stories left">←</button>
-            <button type="button" class="shelf-arrow" data-scroll="right" aria-label="Scroll stories right">→</button>
-          </div>
-        </div>
-        <div class="story-row" id="story-row">
-          <article class="story-card story-card--peach">
-            <div class="story-card__image art--clouds">
-              <span class="card-number">01</span><span class="cloud cloud--a"></span><span class="cloud cloud--b"></span>
-              <span class="tiny-plane">✈</span>
-              <span class="card-image-title">Up, up<br />&amp; away!</span>
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonder World Animation Studio | Original Series & Cinematic Visuals</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0a0f',
+                        charcoal: '#12121a',
+                        surface: '#181824',
+                        violetGlow: '#8b5cf6',
+                        cyanGlow: '#06b6d4',
+                        amberGlow: '#f59e0b',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0f;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Glassmorphism */
+        .glass-panel {
+            background: rgba(18, 18, 26, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(24, 24, 36, 0.85) 0%, rgba(14, 14, 22, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.45);
+            box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.25);
+            transform: translateY(-4px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27273a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+
+        /* Ambient Studio Glows */
+        .hero-glow {
+            background: radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.22), transparent 50%),
+                        radial-gradient(circle at 20% 70%, rgba(6, 182, 212, 0.16), transparent 50%);
+        }
+
+        /* Hide scrollbar for Netflix-style horizontal carousel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Netflix-style Vertical Shorts Card Hover Elevation */
+        .netflix-short-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .netflix-short-card:hover {
+            transform: scale(1.04) translateY(-6px);
+            z-index: 20;
+            border-color: rgba(6, 182, 212, 0.6);
+            box-shadow: 0 22px 45px -12px rgba(6, 182, 212, 0.35), 0 0 25px rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-violet-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Studio Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-violet-500/30 group-hover:scale-105 transition-transform">
+                    <i data-lucide="clapperboard" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-violet-300 bg-clip-text text-transparent block leading-none">
+                        WONDER WORLD
+                    </span>
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-violet-400 font-medium block mt-0.5">
+                        Animation Studio
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#featured" class="hover:text-white transition-colors">Featured</a>
+                <a href="#vertical-series" class="hover:text-white transition-colors">Original Series</a>
+                <a href="#horizontal-shorts" class="hover:text-white transition-colors">Cinematic Shorts</a>
+                <a href="#studio-tech" class="hover:text-white transition-colors">Licensing & 4K</a>
+            </nav>
+
+            <!-- Cart & Mobile Actions -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-violet-500/50 transition-all group">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-violet-400 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-sm font-medium hidden sm:inline">Studio Cart</span>
+                    <span id="cart-badge" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-xs font-bold text-white flex items-center justify-center shadow-md">
+                        0
+                    </span>
+                </button>
             </div>
-            <div class="story-card__details"><div><p>SHORT FILM · 6 MIN</p><h3>The Little Cloud</h3></div><a href="#support" aria-label="Learn about The Little Cloud">↗</a></div>
-          </article>
-          <article class="story-card story-card--blue">
-            <div class="story-card__image art--ocean">
-              <span class="card-number">02</span><span class="ocean-sun"></span><span class="ocean-fish">〰</span>
-              <span class="card-image-title">Down where<br />dreams swim</span>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section id="featured" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden hero-glow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        Season 1 Premiere • 4K HDR Dolby Vision
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+                        Crafting Worlds Beyond <span class="bg-gradient-to-r from-violet-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">Imagination.</span>
+                    </h1>
+
+                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
+                        Explore exclusive animated anthology series, stylized cyberpunk epics, and broadcast-ready motion cinema produced in-house by <strong class="text-slate-200">Wonder World Animation Studio</strong>. Stream or license complete master editions directly with instant UPI checkout.
+                    </p>
+
+                    <!-- Featured Series Meta -->
+                    <div class="p-4 rounded-2xl glass-panel border border-white/10 max-w-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Spotlight Series</span>
+                            <span class="text-xs text-slate-400">8 Episodes • Complete Season Pass</span>
+                        </div>
+                        <h2 class="font-display text-xl font-bold text-white">CHRONICLES OF AETHERIA: NEO-KYOTO</h2>
+                        <p class="text-xs text-slate-400 mt-1">In a rain-slicked floating metropolis powered by ancient astral engines, a rogue animator discovers her sketches alter reality.</p>
+                    </div>
+
+                    <!-- Hero CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="openPreviewModal('hero-featured')" class="flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-violet-600/30 transition-all active:scale-95">
+                            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                            Watch Trailer
+                        </button>
+
+                        <button onclick="addToCart('hero-featured')" class="flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/50 text-white font-semibold transition-all active:scale-95">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-cyan-400"></i>
+                            Add Season Pass • ₹1,499
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Visual -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl shadow-violet-950/50 group cursor-pointer" onclick="openPreviewModal('hero-featured')">
+                        <!-- Aspect Ratio 16:10 Container -->
+                        <div class="aspect-[16/10] w-full bg-surface relative overflow-hidden">
+                            <canvas id="hero-canvas" class="w-full h-full block"></canvas>
+                            
+                            <!-- Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+
+                            <!-- Center Play Trigger -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center group-hover:scale-110 group-hover:bg-violet-600/80 transition-all duration-300 shadow-2xl">
+                                    <i data-lucide="play" class="w-8 h-8 text-white fill-current ml-1"></i>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Overlay Info -->
+                            <div class="absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 flex items-end justify-between">
+                                <div>
+                                    <span class="px-2.5 py-1 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[11px] font-semibold">
+                                        LIVE STUDIO REEL • 60 FPS
+                                    </span>
+                                    <p class="font-display font-bold text-lg sm:text-xl text-white mt-1.5">Aetheria Official Teaser</p>
+                                </div>
+                                <span class="text-xs font-mono bg-black/60 px-2.5 py-1 rounded-lg border border-white/10 text-slate-300">
+                                    02:45 • 4K
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-            <div class="story-card__details"><div><p>MINI SERIES · 5 EPISODES</p><h3>Blue &amp; Bubbles</h3></div><a href="#support" aria-label="Learn about Blue and Bubbles">↗</a></div>
-          </article>
-          <article class="story-card story-card--yellow">
-            <div class="story-card__image art--moon">
-              <span class="card-number">03</span><span class="sleepy-moon">☾</span><span class="star-cluster">✦　·　✧<br />　·　✦</span>
-              <span class="card-image-title">One more<br />bedtime tale</span>
+        </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <section class="sticky top-20 z-30 glass-panel border-y border-white/10 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-sm text-slate-400">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-violet-400"></i>
+                <span>Filter Studio Catalog:</span>
             </div>
-            <div class="story-card__details"><div><p>BEDTIME STORIES · ONGOING</p><h3>Goodnight, Galaxy</h3></div><a href="#support" aria-label="Learn about Goodnight, Galaxy">↗</a></div>
-          </article>
-          <article class="story-card story-card--green">
-            <div class="story-card__image art--garden">
-              <span class="card-number">04</span><span class="garden-sun"></span><span class="garden-flower">✿</span>
-              <span class="card-image-title">Small seeds.<br />Wild wonders.</span>
+            <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2">
+                <button data-category="All" class="filter-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-violet-600 text-white shadow-md shadow-violet-600/25 transition-all">
+                    All Productions
+                </button>
+                <button data-category="Sci-Fi" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 transition-all">
+                    Sci-Fi
+                </button>
+                <button data-category="Fantasy" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 transition-all">
+                    Fantasy
+                </button>
+                <button data-category="Cyberpunk" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 transition-all">
+                    Cyberpunk
+                </button>
+                <button data-category="Motion Graphics" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-slate-300 hover:bg-white/10 transition-all">
+                    Motion Graphics
+                </button>
             </div>
-            <div class="story-card__details"><div><p>SHORT FILM · 9 MIN</p><h3>Seed &amp; Sky</h3></div><a href="#support" aria-label="Learn about Seed and Sky">↗</a></div>
-          </article>
         </div>
-      </section>
-      <section class="player-section page-wrap" id="watch">
-        <div class="section-heading">
-          <div><p class="eyebrow">Now showing</p><h2>Press play. <em>Enter another world.</em></h2></div>
-          <span class="player-kicker">WONDER WORLD PLAYER</span>
+    </section>
+
+    <!-- Section 1: Vertical Cards ("Original Animated Series") -->
+    <section id="vertical-series" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-violet-400 text-xs font-bold uppercase tracking-widest mb-2">
+                        <i data-lucide="film" class="w-4 h-4"></i>
+                        Portrait Poster Showcase
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Original Animated Series</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">Full-season narrative series crafted with frame-by-frame artistry and 3D hybrid lighting.</p>
+                </div>
+                <span class="text-xs text-slate-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 self-start sm:self-auto">
+                    Digital Master + Commercial Streaming Rights
+                </span>
+            </div>
+
+            <!-- Vertical Grid (2:3 Poster Cards) -->
+            <div id="vertical-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Populated dynamically via JS -->
+            </div>
         </div>
-        <div class="player-layout">
-          <div class="player-screen">
-            <video id="studio-player" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=85">
-              <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
-              Your browser does not support HTML video.
-            </video>
-            <div class="player-caption"><span class="live-dot"></span> PREVIEW PLAYER <span>·</span> DEMO CLIP</div>
-          </div>
-          <aside class="player-info">
-            <p class="eyebrow">Featured watch</p>
-            <h3 id="player-title">The Wonder World Preview</h3>
-            <p id="player-description">A sample animation clip in the player. Choose any title below to load its preview, or swap in your own video files before publishing.</p>
-            <div class="player-meta"><span>HD</span><span>Animation</span><span>All ages</span></div>
-            <a class="text-link" href="#series">Browse all titles <span aria-hidden="true">↓</span></a>
-          </aside>
+    </section>
+
+    <!-- Divider -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+    </div>
+
+    <!-- Section 2: Netflix-Style Vertical Shorts Carousel ("Cinematic Shorts & Visual Packs") -->
+    <section id="horizontal-shorts" class="py-16 sm:py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-2">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        Netflix-Style Vertical Reels • 9:16
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Cinematic Shorts & Visual Packs</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">Swipe or scroll through vertical animated shorts, title sequences, and 4K/60fps visual loop packs.</p>
+                </div>
+
+                <!-- Carousel Navigation Controls & Format Tag -->
+                <div class="flex items-center gap-3 self-start sm:self-auto">
+                    <span class="hidden md:inline-block text-xs text-slate-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                        ProRes 422 & MP4 H.265
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="scrollShortsCarousel(-1)" aria-label="Scroll Left" class="p-2.5 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-300 transition-all active:scale-95">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="scrollShortsCarousel(1)" aria-label="Scroll Right" class="p-2.5 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-300 transition-all active:scale-95">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Netflix-Style Horizontal Scrollable Row of Vertical 9:16 Cards -->
+            <div class="relative group/carousel">
+                <div id="horizontal-grid" class="flex items-stretch gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-4 px-1">
+                    <!-- Populated dynamically via JS with 9:16 tall portrait cards -->
+                </div>
+            </div>
         </div>
-      </section>
-      <section class="catalog-section page-wrap" id="series">
-        <div class="shelf-heading">
-          <div><p class="eyebrow">Wonder World originals</p><h2>Animation <em>series</em></h2></div>
-          <div class="shelf-controls"><button type="button" class="shelf-arrow" data-scroll="left" data-target="series-row" aria-label="Scroll series left">←</button><button type="button" class="shelf-arrow" data-scroll="right" data-target="series-row" aria-label="Scroll series right">→</button></div>
+    </section>
+
+    <!-- Studio Pipeline & Licensing Banner -->
+    <section id="studio-tech" class="py-12 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl glass-card p-8 sm:p-12 border border-violet-500/20 relative overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <div class="space-y-2">
+                        <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400 mb-3">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">4K HDR Master Delivery</h3>
+                        <p class="text-sm text-slate-400">Every series and visual pack includes uncompressed 60fps master files and multi-channel audio stems.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-3">
+                            <i data-lucide="qr-code" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Instant UPI Checkout</h3>
+                        <p class="text-sm text-slate-400">Zero-friction Indian UPI integration supporting GPay, PhonePe, Paytm, and BHIM with immediate access keys.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-3">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Creator & Broadcast License</h3>
+                        <p class="text-sm text-slate-400">Includes official Wonder World Studio digital certificate for personal streaming or commercial showcase.</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="catalog-row" id="series-row">
-          <button class="catalog-card catalog-card--forest watch-title" type="button" data-title="Mira &amp; the Moon Garden" data-description="Mira discovers a secret garden that only blooms after dark." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-moon"></i><i class="art-forest"></i><b>MOON<br />GARDEN</b><small>01 · SERIES</small></span><span class="catalog-copy"><b>Mira &amp; the Moon Garden</b><small>Fantasy · 8 episodes</small></span></button>
-          <button class="catalog-card catalog-card--ocean watch-title" type="button" data-title="Blue &amp; Bubbles" data-description="Dive into a bright underwater world full of unlikely friends." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-bubble"></i><i class="art-wave"></i><b>BLUE<br />&amp; BUBBLES</b><small>02 · SERIES</small></span><span class="catalog-copy"><b>Blue &amp; Bubbles</b><small>Adventure · 5 episodes</small></span></button>
-          <button class="catalog-card catalog-card--sky watch-title" type="button" data-title="Cloudship Crew" data-description="A sky-high crew turns big problems into even bigger adventures." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-cloudshape"></i><b>CLOUDSHIP<br />CREW</b><small>03 · SERIES</small></span><span class="catalog-copy"><b>Cloudship Crew</b><small>Comedy · New episodes</small></span></button>
-          <button class="catalog-card catalog-card--stars watch-title" type="button" data-title="Goodnight, Galaxy" data-description="Gentle bedtime stories from the farthest corners of space." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-stars">✦　✧<br />　·　✦</i><b>GOODNIGHT,<br />GALAXY</b><small>04 · SERIES</small></span><span class="catalog-copy"><b>Goodnight, Galaxy</b><small>Bedtime · 6 episodes</small></span></button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-charcoal/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display font-bold text-white">WONDER WORLD ANIMATION STUDIO</span>
+                <span>•</span>
+                <span>© 2026 All Rights Reserved</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <span>Mumbai • Bengaluru • Tokyo</span>
+                <span class="text-violet-400 font-medium">UPI Verified Merchant</span>
+            </div>
         </div>
-      </section>
-      <section class="catalog-section page-wrap" id="webseries">
-        <div class="shelf-heading">
-          <div><p class="eyebrow">Stories for your next watch party</p><h2>Web <em>series</em></h2></div>
-          <div class="shelf-controls"><button type="button" class="shelf-arrow" data-scroll="left" data-target="webseries-row" aria-label="Scroll webseries left">←</button><button type="button" class="shelf-arrow" data-scroll="right" data-target="webseries-row" aria-label="Scroll webseries right">→</button></div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE VIDEO PREVIEW MODAL                                       -->
+    <!-- ===================================================================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+        <div class="glass-card w-full max-w-4xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="modal-badge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                        SERIES PREVIEW
+                    </span>
+                    <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-white truncate">Title</h3>
+                </div>
+                <button onclick="closePreviewModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Simulated High-FPS Canvas Video Player -->
+            <div class="relative aspect-video w-full bg-black overflow-hidden">
+                <canvas id="modal-canvas" class="w-full h-full block"></canvas>
+                
+                <!-- Player HUD Controls -->
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 sm:p-6">
+                    <!-- Progress Bar -->
+                    <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden mb-3 cursor-pointer" onclick="seekPreview(event)">
+                        <div id="player-progress" class="h-full bg-gradient-to-r from-violet-500 to-cyan-400 w-1/3 transition-all duration-150"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <div class="flex items-center gap-4">
+                            <button onclick="togglePlayState()" id="play-pause-btn" class="flex items-center gap-1.5 text-white font-semibold hover:text-violet-400 transition-colors">
+                                <i data-lucide="pause" class="w-4 h-4"></i>
+                                <span>Playing Reel</span>
+                            </button>
+                            <span id="player-timecode" class="font-mono text-slate-400">00:14 / 01:30</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-xs">4K UHD</span>
+                            <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-xs">60 FPS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer & Direct Add to Cart -->
+            <div class="p-6 bg-charcoal/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1 max-w-xl">
+                    <div id="modal-meta" class="text-xs font-medium text-cyan-400">Sci-Fi • 8 Episodes • Studio Master</div>
+                    <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed">Synopsis goes here.</p>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-end shrink-0">
+                    <div class="text-right mr-2">
+                        <span class="text-xs text-slate-400 block">License Price</span>
+                        <span id="modal-price" class="font-display font-bold text-xl text-white">₹1,499</span>
+                    </div>
+                    <button id="modal-add-btn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-violet-600/25 transition-all active:scale-95">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
         </div>
-        <div class="catalog-row" id="webseries-row">
-          <button class="catalog-card catalog-card--red watch-title" type="button" data-title="The After-School Club" data-description="Four friends, one clubhouse, and a new idea every afternoon." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-sunburst">✳</i><b>AFTER-SCHOOL<br />CLUB</b><small>COMEDY · S1</small></span><span class="catalog-copy"><b>The After-School Club</b><small>Comedy · 10 episodes</small></span></button>
-          <button class="catalog-card catalog-card--violet watch-title" type="button" data-title="Tiny Myth Makers" data-description="A playful modern take on the legends hiding in plain sight." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-myth">✧</i><b>TINY MYTH<br />MAKERS</b><small>FANTASY · S1</small></span><span class="catalog-copy"><b>Tiny Myth Makers</b><small>Fantasy · 6 episodes</small></span></button>
-          <button class="catalog-card catalog-card--mint watch-title" type="button" data-title="Studio Sidequests" data-description="Behind-the-scenes experiments and strange little studio challenges." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-sidequest">↗</i><b>STUDIO<br />SIDEQUESTS</b><small>MAKING OF · S1</small></span><span class="catalog-copy"><b>Studio Sidequests</b><small>Behind the scenes · 8 episodes</small></span></button>
-          <button class="catalog-card catalog-card--gold watch-title" type="button" data-title="Odd Jobs" data-description="A tiny neighborhood shop takes on wonderfully unusual requests." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="art-odd">?</i><b>ODD<br />JOBS</b><small>COMEDY · S1</small></span><span class="catalog-copy"><b>Odd Jobs</b><small>Comedy · 7 episodes</small></span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER SHOPPING CART DRAWER                                       -->
+    <!-- ===================================================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-violet-400"></i>
+                <h3 class="font-display font-bold text-xl text-white">Your Studio Cart</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
         </div>
-      </section>
-      <section class="shorts-band" id="shorts">
-        <div class="page-wrap">
-          <div class="shelf-heading">
-            <div><p class="eyebrow">Quick little escapes</p><h2>Shorts for <em>in-between.</em></h2></div>
-            <div class="shelf-controls"><button type="button" class="shelf-arrow" data-scroll="left" data-target="shorts-row" aria-label="Scroll shorts left">←</button><button type="button" class="shelf-arrow" data-scroll="right" data-target="shorts-row" aria-label="Scroll shorts right">→</button></div>
-          </div>
-          <div class="catalog-row shorts-row" id="shorts-row">
-            <button class="short-card watch-title" type="button" data-title="The Little Cloud" data-description="A tiny cloud learns that being different can take you somewhere new." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="short-art short-art--cloud"><i>☁</i><b>THE LITTLE<br />CLOUD</b></span><span class="short-name">The Little Cloud <small>06:14</small></span></button>
-            <button class="short-card watch-title" type="button" data-title="Seed &amp; Sky" data-description="One small seed dreams of a very big adventure." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="short-art short-art--seed"><i>✿</i><b>SEED<br />&amp; SKY</b></span><span class="short-name">Seed &amp; Sky <small>08:02</small></span></button>
-            <button class="short-card watch-title" type="button" data-title="One More Minute" data-description="A sleepy moon tries to stay awake for just one more story." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="short-art short-art--minute"><i>☾</i><b>ONE MORE<br />MINUTE</b></span><span class="short-name">One More Minute <small>04:39</small></span></button>
-            <button class="short-card watch-title" type="button" data-title="The Paper Bird" data-description="A paper bird takes flight through a world made of sketches." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="short-art short-art--bird"><i>➶</i><b>THE PAPER<br />BIRD</b></span><span class="short-name">The Paper Bird <small>05:27</small></span></button>
-          </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamically populated -->
         </div>
-      </section>
-      <section class="catalog-section page-wrap anime-section" id="anime">
-        <div class="shelf-heading">
-          <div><p class="eyebrow">Big emotions. Bold adventures.</p><h2>Anime <em>worlds</em></h2></div>
-          <div class="shelf-controls"><button type="button" class="shelf-arrow" data-scroll="left" data-target="anime-row" aria-label="Scroll anime left">←</button><button type="button" class="shelf-arrow" data-scroll="right" data-target="anime-row" aria-label="Scroll anime right">→</button></div>
+
+        <!-- Cart Summary & Checkout Trigger -->
+        <div id="cart-footer" class="p-6 border-t border-white/10 bg-obsidian/90 space-y-4">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-slate-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                    <span>GST (18% Digital Media)</span>
+                    <span id="cart-gst">₹0</span>
+                </div>
+                <div class="h-px bg-white/10 my-2"></div>
+                <div class="flex justify-between text-base font-bold text-white">
+                    <span>Total Payable</span>
+                    <span id="cart-total" class="text-cyan-400 font-display text-xl">₹0</span>
+                </div>
+            </div>
+
+            <button id="proceed-checkout-btn" onclick="openCheckoutModal()" disabled class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold shadow-lg shadow-violet-600/25 flex items-center justify-center gap-2 transition-all">
+                <span>Proceed to UPI Checkout</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
         </div>
-        <div class="catalog-row" id="anime-row">
-          <button class="catalog-card catalog-card--anime-red watch-title" type="button" data-title="Starbound: First Light" data-description="A young pilot discovers a signal that could change the whole galaxy." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="anime-sun"></i><i class="anime-silhouette"></i><b>ST✦RBOUND<br />FIRST LIGHT</b><small>ANIME · 12 EPISODES</small></span><span class="catalog-copy"><b>Starbound: First Light</b><small>Sci-fi · Adventure</small></span></button>
-          <button class="catalog-card catalog-card--anime-blue watch-title" type="button" data-title="Kitsune Academy" data-description="A new student finds magic, mischief, and friendship at a hidden academy." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="anime-torii">⛩</i><b>KITSUNE<br />ACADEMY</b><small>ANIME · 10 EPISODES</small></span><span class="catalog-copy"><b>Kitsune Academy</b><small>Fantasy · Coming soon</small></span></button>
-          <button class="catalog-card catalog-card--anime-pink watch-title" type="button" data-title="Neon Yokai" data-description="A night-shift courier delivers strange packages across a neon city." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="anime-neon">妖</i><b>NEON<br />YOKAI</b><small>ANIME · ORIGINAL</small></span><span class="catalog-copy"><b>Neon Yokai</b><small>Urban fantasy · New</small></span></button>
-          <button class="catalog-card catalog-card--anime-gold watch-title" type="button" data-title="Paper Kingdom" data-description="An illustrator steps into a hand-drawn world and must find her way home." data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"><span class="catalog-art"><i class="anime-paper">✧</i><b>PAPER<br />KINGDOM</b><small>ANIME · FILM</small></span><span class="catalog-copy"><b>Paper Kingdom</b><small>Adventure · Feature</small></span></button>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MULTI-STEP UPI CHECKOUT MODAL                                         -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card w-full max-w-lg rounded-3xl border border-white/15 shadow-2xl overflow-hidden my-auto">
+            
+            <!-- Checkout Header -->
+            <div class="px-6 py-4 bg-white/5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <h3 class="font-display font-bold text-lg text-white">Wonder World UPI Checkout</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Step Indicators -->
+            <div id="checkout-stepper" class="grid grid-cols-3 border-b border-white/10 text-xs font-semibold text-center bg-obsidian/50">
+                <div id="step-tab-1" class="py-3 border-b-2 border-violet-500 text-violet-300">1. Delivery Details</div>
+                <div id="step-tab-2" class="py-3 border-b-2 border-transparent text-slate-500">2. UPI Payment</div>
+                <div id="step-tab-3" class="py-3 border-b-2 border-transparent text-slate-500">3. Access Pass</div>
+            </div>
+
+            <!-- STEP 1: Customer Details -->
+            <div id="checkout-step-1" class="p-6 space-y-5">
+                <div>
+                    <h4 class="font-display font-bold text-white text-base">Where should we send your 4K Master Links?</h4>
+                    <p class="text-xs text-slate-400 mt-1">Instant cloud download links and commercial license certificates will be dispatched immediately after UPI verification.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Name or Studio Name</label>
+                        <input type="text" id="cust-name" placeholder="e.g. Aarav Sharma / PixelCraft" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-violet-500 focus:outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Email Address (For Digital Delivery)</label>
+                        <input type="email" id="cust-email" placeholder="aarav@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-violet-500 focus:outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-between">
+                    <span class="text-xs text-slate-300">Total Amount (Incl. GST)</span>
+                    <span id="step1-total" class="font-display font-bold text-lg text-white">₹0</span>
+                </div>
+
+                <button onclick="goToUpiStep()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/25 transition-all">
+                    Continue to UPI Payment
+                </button>
+            </div>
+
+            <!-- STEP 2: UPI Payment Interface -->
+            <div id="checkout-step-2" class="p-6 space-y-5 hidden">
+                <div class="flex items-center justify-between bg-obsidian p-3.5 rounded-xl border border-white/10">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Paying Merchant</span>
+                        <span class="font-semibold text-sm text-white">Wonder World Animation Studio</span>
+                        <span class="text-[11px] text-emerald-400 block font-mono">wonderworldstudio@okicici</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[11px] text-slate-400 block">Amount</span>
+                        <span id="step2-total" class="font-display font-bold text-xl text-cyan-400">₹0</span>
+                    </div>
+                </div>
+
+                <!-- QR Code & Quick App Select -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                    <!-- Dynamic SVG QR Code Container -->
+                    <div class="flex flex-col items-center justify-center bg-white p-3 rounded-xl shadow-inner mx-auto">
+                        <div id="upi-qr-container" class="w-32 h-32"></div>
+                        <span class="text-[10px] font-bold text-slate-800 mt-1.5 tracking-tight">SCAN WITH ANY UPI APP</span>
+                    </div>
+
+                    <!-- Quick Select UPI Apps -->
+                    <div class="space-y-2">
+                        <span class="text-xs font-medium text-slate-300 block mb-1">Quick Pay via UPI App:</span>
+                        <button onclick="selectUpiApp('GPay', '@okaxis')" class="upi-app-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all">
+                            <span class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Google Pay
+                            </span>
+                            <span class="text-slate-500">Instant</span>
+                        </button>
+                        <button onclick="selectUpiApp('PhonePe', '@ybl')" class="upi-app-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all">
+                            <span class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> PhonePe
+                            </span>
+                            <span class="text-slate-500">Instant</span>
+                        </button>
+                        <button onclick="selectUpiApp('Paytm', '@paytm')" class="upi-app-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all">
+                            <span class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Paytm UPI
+                            </span>
+                            <span class="text-slate-500">Instant</span>
+                        </button>
+                        <button onclick="selectUpiApp('BHIM', '@upi')" class="upi-app-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all">
+                            <span class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> BHIM UPI
+                            </span>
+                            <span class="text-slate-500">Instant</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enter UPI ID Input -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Or Enter Your UPI ID / VPA</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="upi-id-input" placeholder="yourname@okaxis" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-cyan-400 focus:outline-none text-sm text-white font-mono">
+                    </div>
+                    <p id="upi-error-msg" class="text-xs text-rose-400 mt-1 hidden">Please enter a valid UPI ID (e.g., name@okicici)</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3 pt-1">
+                    <button onclick="backToStep1()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">
+                        Back
+                    </button>
+                    <button id="verify-pay-btn" onclick="processUpiPayment()" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Verify & Pay Now</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PROCESSING OVERLAY STATE -->
+            <div id="checkout-processing" class="p-10 text-center space-y-4 hidden">
+                <div class="w-16 h-16 rounded-full border-4 border-violet-500/30 border-t-cyan-400 animate-spin mx-auto"></div>
+                <h4 class="font-display font-bold text-lg text-white">Verifying UPI Transaction...</h4>
+                <p class="text-xs text-slate-400 max-w-xs mx-auto">Approve the payment request on your UPI app or wait while we confirm the encrypted NPCI handshake.</p>
+            </div>
+
+            <!-- STEP 3: Confirmation & Digital Pass -->
+            <div id="checkout-step-3" class="p-6 space-y-5 hidden">
+                <div class="text-center space-y-2">
+                    <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white">Payment Successful!</h4>
+                    <p class="text-xs text-slate-400">Your digital masters & commercial access pass are unlocked.</p>
+                </div>
+
+                <!-- Digital License Pass Card -->
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-violet-950/70 via-obsidian to-cyan-950/50 border border-violet-400/30 space-y-3 font-mono text-xs">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                        <span class="text-violet-300 font-bold">WONDER WORLD PASS</span>
+                        <span id="receipt-order-id" class="text-cyan-400">#WW-882910</span>
+                    </div>
+                    <div class="space-y-1 text-slate-300">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Licensee:</span>
+                            <span id="receipt-name" class="font-semibold text-white">Studio Client</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">UPI Ref:</span>
+                            <span id="receipt-upi">user@okaxis</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Paid Total:</span>
+                            <span id="receipt-amount" class="text-emerald-400 font-bold">₹0</span>
+                        </div>
+                    </div>
+                    <div id="receipt-items" class="pt-2 border-t border-white/10 text-[11px] text-slate-400 space-y-1">
+                        <!-- Purchased items listed here -->
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="downloadReceipt()" class="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="download" class="w-4 h-4 text-cyan-400"></i>
+                        Download License Receipt
+                    </button>
+                    <button onclick="closeCheckoutModal()" class="flex-1 py-3 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs transition-all">
+                        Back to Studio
+                    </button>
+                </div>
+            </div>
+
         </div>
-      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC & PROCEDURAL ANIMATION ENGINE                       -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. STUDIO CATALOG DATA (Vertical Series & Horizontal Cinematic Shorts)
+        // ---------------------------------------------------------------------
+        const studioCatalog = [
+            // Hero Featured Item
+            {
+                id: 'hero-featured',
+                type: 'featured',
+                title: 'Chronicles of Aetheria: Neo-Kyoto',
+                category: 'Cyberpunk',
+                badge: '8 Episodes • Season 1',
+                meta: 'Cyberpunk • 8 Episodes • 4K HDR Dolby Vision',
+                price: 1499,
+                palette: ['#8b5cf6', '#06b6d4', '#f43f5e'],
+                desc: 'In a rain-slicked floating metropolis powered by ancient astral engines, a rogue animator discovers her sketches alter the fabric of reality.'
+            },
+            // Vertical Cards (Original Animated Series - Portrait 2:3)
+            {
+                id: 'v-1',
+                type: 'vertical',
+                title: 'Starlight Ronin: Astral Blade',
+                category: 'Sci-Fi',
+                badge: '12 Episodes',
+                meta: 'Sci-Fi • 12 Episodes • 4K 60fps',
+                price: 1299,
+                palette: ['#06b6d4', '#3b82f6', '#a855f7'],
+                desc: 'A wandering cyber-samurai protects orbital colonies from rogue solar leviathans in this high-octane space opera.'
+            },
+            {
+                id: 'v-2',
+                type: 'vertical',
+                title: 'Whispers of the Elderwood',
+                category: 'Fantasy',
+                badge: '6 Episodes',
+                meta: 'Fantasy • 6 Episodes • Hand-Painted 4K',
+                price: 999,
+                palette: ['#10b981', '#f59e0b', '#8b5cf6'],
+                desc: 'Deep inside an enchanted bioluminescent forest, young spirit weavers must restore balance before the eternal winter.'
+            },
+            {
+                id: 'v-3',
+                type: 'vertical',
+                title: 'Neon Valkyrie 2099',
+                category: 'Cyberpunk',
+                badge: '10 Episodes',
+                meta: 'Cyberpunk • 10 Episodes • Dolby Atmos',
+                price: 1399,
+                palette: ['#ec4899', '#8b5cf6', '#06b6d4'],
+                desc: 'Underground hover-bike racers uncover a corporate AI conspiracy spanning the lower sectors of Mega-Mumbai.'
+            },
+            {
+                id: 'v-4',
+                type: 'vertical',
+                title: 'Celestial Clockwork',
+                category: 'Fantasy',
+                badge: '8 Episodes',
+                meta: 'Fantasy • 8 Episodes • 4K Master',
+                price: 1149,
+                palette: ['#f59e0b', '#ef4444', '#6366f1'],
+                desc: 'A guild of sky-ship navigators charts undiscovered floating continents using celestial astrolabes.'
+            },
+            // Horizontal Cards (Cinematic Shorts & Visual Packs - Widescreen 16:9)
+            {
+                id: 'h-1',
+                type: 'horizontal',
+                title: 'SOLARIS: Event Horizon Short Film',
+                category: 'Sci-Fi',
+                duration: '08:42',
+                quality: '4K / 60fps',
+                meta: 'Sci-Fi Short • 08:42 • ProRes 422',
+                price: 699,
+                palette: ['#f97316', '#8b5cf6', '#06b6d4'],
+                desc: 'Award-winning animated short capturing humanity’s first manned descent into a binary star corona.'
+            },
+            {
+                id: 'h-2',
+                type: 'horizontal',
+                title: 'Prismatica: Abstract Motion Vol. 4',
+                category: 'Motion Graphics',
+                duration: '15:00 Pack',
+                quality: '4K / 60fps',
+                meta: 'Motion Graphics • 24 Seamless Loops',
+                price: 899,
+                palette: ['#06b6d4', '#ec4899', '#eab308'],
+                desc: '24 broadcast-ready refractive glass and neon fluid simulation loops for live concerts and title sequences.'
+            },
+            {
+                id: 'h-3',
+                type: 'horizontal',
+                title: 'Midnight Rain in Sector 7',
+                category: 'Cyberpunk',
+                duration: '05:18',
+                quality: '4K / 60fps',
+                meta: 'Cyberpunk Short • 05:18 • Binaural Audio',
+                price: 599,
+                palette: ['#6366f1', '#14b8a6', '#f43f5e'],
+                desc: 'Atmospheric cyberpunk visual poem blending lo-fi synthscapes with hyper-detailed volumetric rain lighting.'
+            },
+            {
+                id: 'h-4',
+                type: 'horizontal',
+                title: 'Mythos: Dragon’s Sanctum',
+                category: 'Fantasy',
+                duration: '06:50',
+                quality: '4K / 60fps',
+                meta: 'Fantasy Short • 06:50 • HDR10+',
+                price: 749,
+                palette: ['#eab308', '#ef4444', '#8b5cf6'],
+                desc: 'An ancient temple guardian awakens after a millennium to test a lone traveler seeking the flame of creation.'
+            },
+            {
+                id: 'h-5',
+                type: 'horizontal',
+                title: 'CyberHUD & Hologram UI Kit',
+                category: 'Motion Graphics',
+                duration: '40 Assets',
+                quality: '4K Alpha',
+                meta: 'Motion Graphics • Alpha Channel MOV',
+                price: 1099,
+                palette: ['#22d3ee', '#818cf8', '#34d399'],
+                desc: '40 futuristic sci-fi HUD overlays, targeting reticles, and animated data streams rendered with transparent alpha.'
+            },
+            {
+                id: 'h-6',
+                type: 'horizontal',
+                title: 'Orbital Drift: Zero-G Odyssey',
+                category: 'Sci-Fi',
+                duration: '07:15',
+                quality: '4K / 60fps',
+                meta: 'Sci-Fi Short • 07:15 • Studio Master',
+                price: 649,
+                palette: ['#3b82f6', '#a855f7', '#06b6d4'],
+                desc: 'Two astronauts stranded outside a derelict ring station navigate debris fields using tethered propulsion.'
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 2. APPLICATION STATE
+        // ---------------------------------------------------------------------
+        let cart = [];
+        let activeCategory = 'All';
+        let currentModalItem = null;
+        let isPreviewPlaying = true;
+        let previewProgress = 22;
+        let lastOrderReceipt = null;
+
+        // ---------------------------------------------------------------------
+        // 3. INITIALIZATION & CATALOG RENDERING
+        // ---------------------------------------------------------------------
+        window.onload = function () {
+            lucide.createIcons();
+            renderCatalog();
+            initFilterTabs();
+            startHeroCanvas();
+            startModalCanvasLoop();
+            updateCartUI();
+        };
+
+        function formatINR(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function renderCatalog() {
+            const verticalGrid = document.getElementById('vertical-grid');
+            const horizontalGrid = document.getElementById('horizontal-grid');
+
+            const filteredItems = studioCatalog.filter(item => {
+                if (item.type === 'featured') return false;
+                if (activeCategory === 'All') return true;
+                return item.category === activeCategory;
+            });
+
+            const verticalItems = filteredItems.filter(i => i.type === 'vertical');
+            const horizontalItems = filteredItems.filter(i => i.type === 'horizontal');
+
+            // Render Vertical Poster Cards (2:3 Portrait)
+            verticalGrid.innerHTML = verticalItems.length ? verticalItems.map(item => `
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+                    <!-- Portrait 2:3 Visual Artwork -->
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-surface cursor-pointer" onclick="openPreviewModal('${item.id}')">
+                        ${generateArtworkSVG(item, 'vertical')}
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-90"></div>
+                        
+                        <!-- Top Badges -->
+                        <div class="absolute top-3 inset-x-3 flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-violet-300">
+                                ${item.badge}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-violet-600/80 backdrop-blur-md text-[11px] font-semibold text-white">
+                                ${item.category}
+                            </span>
+                        </div>
+
+                        <!-- Center Hover Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform">
+                                <i data-lucide="play" class="w-6 h-6 text-white fill-current ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Title Overlay -->
+                        <div class="absolute bottom-3 inset-x-4">
+                            <h3 class="font-display font-bold text-lg text-white leading-snug group-hover:text-violet-300 transition-colors">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs text-slate-300 line-clamp-2 mt-1">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions Footer -->
+                    <div class="p-4 bg-charcoal/95 border-t border-white/10 flex items-center justify-between gap-2 mt-auto">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Season Pass</span>
+            // Render Netflix-Style Vertical Shorts Cards (9:16 Portrait Carousel)
+            horizontalGrid.innerHTML = horizontalItems.length ? horizontalItems.map((item, idx) => `
+                <article class="netflix-short-card snap-start shrink-0 w-[230px] sm:w-[255px] md:w-[270px] rounded-2xl overflow-hidden bg-surface border border-white/10 relative flex flex-col group cursor-pointer" onclick="openPreviewModal('${item.id}')">
+                    <!-- Tall 9:16 Portrait Poster Container -->
+                    <div class="relative aspect-[9/16] w-full overflow-hidden bg-obsidian">
+                        ${generateArtworkSVG(item, 'shorts')}
+
+                        <!-- Top & Bottom Netflix-Style Vignette Gradients -->
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-obsidian"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-transparent opacity-95"></div>
+
+                        <!-- Top Bar: 4K Tag & Duration Pill -->
+                        <div class="absolute top-3 inset-x-3 flex items-center justify-between z-10">
+                            <span class="px-2 py-0.5 rounded bg-cyan-500/25 backdrop-blur-md border border-cyan-400/40 text-[10px] font-bold tracking-wider uppercase text-cyan-300">
+                                ${item.quality}
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-black/75 backdrop-blur-md font-mono text-[11px] text-slate-200 border border-white/15">
+                                ${item.duration}
+                            </span>
+                        </div>
+
+                        <!-- Subtle Ranking / Reel Index Watermark -->
+                        <div class="absolute top-11 left-3 z-10">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/10 backdrop-blur-md text-slate-200 border border-white/10">
+                                #0${idx + 1} • ${item.category}
+                            </span>
+                        </div>
+
+                        <!-- Center Play Button (Expands on Hover) -->
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <div class="w-14 h-14 rounded-full bg-white/15 group-hover:bg-cyan-500 backdrop-blur-md border border-white/30 group-hover:border-cyan-300 flex items-center justify-center shadow-2xl transform scale-90 group-hover:scale-110 transition-all duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-white fill-current ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Metadata & Quick Action Controls -->
+                        <div class="absolute bottom-0 inset-x-0 p-4 z-10 flex flex-col justify-end space-y-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white leading-tight group-hover:text-cyan-300 transition-colors line-clamp-2">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-xs text-slate-300/90 mt-1.5 line-clamp-2 leading-relaxed">
+                                    ${item.desc}
+                                </p>
+                            </div>
+
+                            <!-- Price & Quick Add to Cart Row -->
+                            <div class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-slate-400 block leading-none">Master</span>
+                                    <span class="font-display font-bold text-base text-white">${formatINR(item.price)}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openPreviewModal('${item.id}')" title="Watch Preview" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="addToCart('${item.id}')" class="px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-xs font-bold text-white shadow-lg shadow-cyan-950/50 flex items-center gap-1 transition-all active:scale-95">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('') : `<p class="w-full text-center text-slate-400 py-8">No cinematic shorts found in "${activeCategory}".</p>`;
+
+            lucide.createIcons();
+        }
+
+        // Smooth Horizontal Scroll Controller for Netflix-Style Shorts Row
+        function scrollShortsCarousel(direction) {
+            const track = document.getElementById('horizontal-grid');
+            if (!track) return;
+            const scrollAmount = Math.max(track.clientWidth * 0.75, 280);
+            track.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Procedural Studio Poster/Thumbnail Art Generator (Zero broken external images)
+        function generateArtworkSVG(item, orientation) {
+            const [c1, c2, c3] = item.palette;
+            const isTall = orientation === 'vertical' || orientation === 'shorts';
+            const w = orientation === 'shorts' ? 360 : (orientation === 'vertical' ? 400 : 640);
+            const h = orientation === 'shorts' ? 640 : (orientation === 'vertical' ? 600 : 360);
+            const uid = `${item.id}-${orientation}`;
+
+            return `
+            <svg viewBox="0 0 ${w} ${h}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0f101a"/>
+                        <stop offset="50%" stop-color="${c1}" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#09090f"/>
+                    </linearGradient>
+                    <radialGradient id="orb-${uid}" cx="50%" cy="40%" r="50%">
+                        <stop offset="0%" stop-color="${c2}" stop-opacity="0.85"/>
+                        <stop offset="60%" stop-color="${c3}" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="transparent"/>
+                    </radialGradient>
+                </defs>
+                <rect width="${w}" height="${h}" fill="url(#bg-${uid})"/>
+                <circle cx="${w * 0.52}" cy="${h * 0.36}" r="${isTall ? 135 : 120}" fill="url(#orb-${uid})"/>
+                <circle cx="${w * 0.52}" cy="${h * 0.36}" r="${isTall ? 72 : 65}" fill="none" stroke="${c2}" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.7"/>
+                <circle cx="${w * 0.52}" cy="${h * 0.36}" r="${isTall ? 102 : 92}" fill="none" stroke="${c1}" stroke-width="1" opacity="0.5"/>
+                <!-- Stylized Horizon / Silhouette Geometry -->
+                <polygon points="0,${h} ${w * 0.25},${h * 0.65} ${w * 0.55},${h * 0.82} ${w * 0.82},${h * 0.58} ${w},${h * 0.78} ${w},${h}" fill="#08080d" opacity="0.85"/>
+                <line x1="0" y1="${h * 0.72}" x2="${w}" y2="${h * 0.72}" stroke="${c2}" stroke-width="0.75" opacity="0.35"/>
+            </svg>`;
+        }
+
+        function initFilterTabs() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-violet-600', 'text-white', 'shadow-md', 'shadow-violet-600/25');
+                        b.classList.add('bg-white/5', 'text-slate-300');
+                    });
+                    btn.classList.remove('bg-white/5', 'text-slate-300');
+                    btn.classList.add('bg-violet-600', 'text-white', 'shadow-md', 'shadow-violet-600/25');
+                    activeCategory = btn.dataset.category;
+                    renderCatalog();
+                });
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. INTERACTIVE VIDEO PREVIEW MODAL & CANVAS RENDERER
+        // ---------------------------------------------------------------------
+        function openPreviewModal(itemId) {
+            const item = studioCatalog.find(i => i.id === itemId);
+            if (!item) return;
+
+            currentModalItem = item;
+            isPreviewPlaying = true;
+            previewProgress = 18;
+
+            document.getElementById('modal-badge').textContent = item.type === 'vertical' ? 'ORIGINAL SERIES REEL' : 'CINEMATIC 4K PREVIEW';
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-meta').textContent = item.meta;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-price').textContent = formatINR(item.price);
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(item.id);
+                closePreviewModal();
+            };
+
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updatePlayButtonUI();
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentModalItem = null;
+        }
+
+        function togglePlayState() {
+            isPreviewPlaying = !isPreviewPlaying;
+            updatePlayButtonUI();
+        }
+
+        function updatePlayButtonUI() {
+            const btn = document.getElementById('play-pause-btn');
+            btn.innerHTML = isPreviewPlaying
+                ? `<i data-lucide="pause" class="w-4 h-4"></i><span>Playing Reel</span>`
+                : `<i data-lucide="play" class="w-4 h-4"></i><span>Paused</span>`;
+            lucide.createIcons();
+        }
+
+        function seekPreview(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            previewProgress = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+            document.getElementById('player-progress').style.width = previewProgress + '%';
+        }
+
+        // Hero Live Canvas Animation
+        function startHeroCanvas() {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let t = 0;
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width || 640;
+                canvas.height = rect.height || 400;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function draw() {
+                t += 0.018;
+                const w = canvas.width;
+                const h = canvas.height;
+
+                // Deep cosmic gradient
+                const grad = ctx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, '#090912');
+                grad.addColorStop(0.5, '#1a103c');
+                grad.addColorStop(1, '#091926');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Glowing Astral Sun/Moon
+                const cx = w * 0.55 + Math.cos(t * 0.6) * 25;
+                const cy = h * 0.42 + Math.sin(t * 0.8) * 15;
+                const sunGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, w * 0.28);
+                sunGrad.addColorStop(0, 'rgba(6, 182, 212, 0.9)');
+                sunGrad.addColorStop(0.4, 'rgba(139, 92, 246, 0.45)');
+                sunGrad.addColorStop(1, 'rgba(10, 10, 15, 0)');
+                ctx.fillStyle = sunGrad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, w * 0.28, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Animated Orbital Rings
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(t * 0.35);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, w * 0.24, h * 0.12, 0.3, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+
+                // Floating Particles
+                for (let i = 0; i < 28; i++) {
+                    const px = ((i * 73 + t * 28) % w);
+                    const py = ((i * 41 + Math.sin(t + i) * 20) % h);
+                    ctx.fillStyle = i % 2 === 0 ? 'rgba(139, 92, 246, 0.7)' : 'rgba(6, 182, 212, 0.7)';
+                    ctx.beginPath();
+                    ctx.arc(px, py, (i % 3) + 1.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Cyberpunk Skyline Silhouette
+                ctx.fillStyle = '#07070c';
+                const bars = 18;
+                const bw = w / bars;
+                for (let b = 0; b < bars; b++) {
+                    const bh = h * (0.18 + ((b * 17) % 5) * 0.05);
+                    ctx.fillRect(b * bw, h - bh, bw - 2, bh);
+                }
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // Modal Preview Canvas Animation
+        function startModalCanvasLoop() {
+            const canvas = document.getElementById('modal-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let frame = 0;
+
+            function loop() {
+                if (currentModalItem && isPreviewPlaying) {
+                    frame += 0.03;
+                    previewProgress = (previewProgress + 0.08) % 100;
+                    document.getElementById('player-progress').style.width = previewProgress + '%';
+
+                    const sec = Math.floor((previewProgress / 100) * 90);
+                    const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+                    const ss = String(sec % 60).padStart(2, '0');
+                    document.getElementById('player-timecode').textContent = `${mm}:${ss} / 01:30`;
+
+                    const rect = canvas.parentElement.getBoundingClientRect();
+                    if (canvas.width !== rect.width) {
+                        canvas.width = rect.width || 800;
+                        canvas.height = rect.height || 450;
+                    }
+
+                    const w = canvas.width;
+                    const h = canvas.height;
+                    const [c1, c2, c3] = currentModalItem.palette;
+
+                    ctx.fillStyle = '#08080e';
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Dynamic Waveforms & Animated Energy Core
+                    for (let layer = 0; layer < 4; layer++) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = layer % 2 === 0 ? c1 : c2;
+                        ctx.lineWidth = 2.5;
+                        for (let x = 0; x <= w; x += 12) {
+                            const y = h * 0.5 + Math.sin(x * 0.012 + frame + layer) * (45 + layer * 18) * Math.cos(frame * 0.5);
+                            if (x === 0) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.stroke();
+                    }
+
+                    // Center Glowing Emblem
+                    const grad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, 140);
+                    grad.addColorStop(0, c2);
+                    grad.addColorStop(0.5, c1 + '55');
+                    grad.addColorStop(1, 'transparent');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(w / 2, h / 2, 140, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Watermark Title inside Reel
+                    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                    ctx.font = '600 14px "Space Grotesk", sans-serif';
+                    ctx.fillText(`WONDER WORLD STUDIO MASTER • ${currentModalItem.title.toUpperCase()}`, 24, 34);
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. SLIDE-OVER SHOPPING CART SYSTEM
+        // ---------------------------------------------------------------------
+        function addToCart(itemId) {
+            const item = studioCatalog.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                showToast(`"${item.title}" is already in your studio cart.`, 'info');
+                toggleCart(true);
+                return;
+            }
+
+            cart.push({ ...item });
+            updateCartUI();
+            showToast(`Added "${item.title}" to cart!`, 'success');
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartUI();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const gst = Math.round(subtotal * 0.18);
+            const total = subtotal + gst;
+            return { subtotal, gst, total };
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('proceed-checkout-btn');
+
+            badge.textContent = cart.length;
+
+            const { subtotal, gst, total } = calculateTotals();
+            document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+            document.getElementById('cart-gst').textContent = formatINR(gst);
+            document.getElementById('cart-total').textContent = formatINR(total);
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-500">
+                            <i data-lucide="film" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-display font-semibold text-white">Your Studio Cart is Empty</p>
+                        <p class="text-xs text-slate-400 max-w-xs">Explore our original animated series and 4K visual packs to add licenses to your cart.</p>
+                    </div>
+                `;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-white/10">
+                            ${generateArtworkSVG(item, 'horizontal')}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-violet-400 block">${item.category}</span>
+                            <h4 class="font-display font-bold text-sm text-white truncate">${item.title}</h4>
+                            <span class="font-semibold text-sm text-cyan-400 mt-0.5 block">${formatINR(item.price)}</span>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="p-2 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors" title="Remove">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. MULTI-STEP UPI CHECKOUT & DYNAMIC QR CODE GENERATOR
+        // ---------------------------------------------------------------------
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+
+            const { total } = calculateTotals();
+            document.getElementById('step1-total').textContent = formatINR(total);
+            document.getElementById('step2-total').textContent = formatINR(total);
+
+            // Reset Steps
+            setCheckoutStep(1);
+            generateDynamicUpiQR(total);
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setCheckoutStep(step) {
+            document.getElementById('checkout-step-1').classList.add('hidden');
+            document.getElementById('checkout-step-2').classList.add('hidden');
+            document.getElementById('checkout-step-3').classList.add('hidden');
+            document.getElementById('checkout-processing').classList.add('hidden');
+
+            [1, 2, 3].forEach(s => {
+                const tab = document.getElementById(`step-tab-${s}`);
+                if (s === step) {
+                    tab.classList.add('border-violet-500', 'text-violet-300');
+                    tab.classList.remove('border-transparent', 'text-slate-500');
+                } else {
+                    tab.classList.remove('border-violet-500', 'text-violet-300');
+                    tab.classList.add('border-transparent', 'text-slate-500');
+                }
+            });
+
+            document.getElementById(`checkout-step-${step}`).classList.remove('hidden');
+        }
+
+        function goToUpiStep() {
+            const name = document.getElementById('cust-name').value.trim();
+            const email = document.getElementById('cust-email').value.trim();
+
+            if (!name || !email || !email.includes('@')) {
+                showToast('Please enter your valid name and email for digital delivery.', 'error');
+                return;
+            }
+            setCheckoutStep(2);
+        }
+
+        function backToStep1() {
+            setCheckoutStep(1);
+        }
+
+        function selectUpiApp(appName, handle) {
+            const nameInput = document.getElementById('cust-name').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '') || 'creator';
+            const upiField = document.getElementById('upi-id-input');
+            upiField.value = `${nameInput}${handle}`;
+            document.getElementById('upi-error-msg').classList.add('hidden');
+            showToast(`${appName} handle pre-filled! Click Verify & Pay.`, 'info');
+        }
+
+        // Generates a deterministic, crisp SVG QR matrix visual for the transaction
+        function generateDynamicUpiQR(amount) {
+            const container = document.getElementById('upi-qr-container');
+            const size = 21; // 21x21 QR modules
+            let cells = '';
+            let seed = amount + cart.length * 37;
+
+            function pseudoRand() {
+                seed = (seed * 9301 + 49297) % 233280;
+                return seed / 233280;
+            }
+
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    // Finder patterns in 3 corners
+                    const inTopLeft = r < 7 && c < 7;
+                    const inTopRight = r < 7 && c >= size - 7;
+                    const inBottomLeft = r >= size - 7 && c < 7;
+
+                    let fill = false;
+                    if (inTopLeft || inTopRight || inBottomLeft) {
+                        const lr = inBottomLeft ? r - (size - 7) : r;
+                        const lc = inTopRight ? c - (size - 7) : c;
+                        if (lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4)) {
+                            fill = true;
+                        }
+                    } else {
+                        fill = pseudoRand() > 0.48;
+                    }
+
+                    if (fill) {
+                        cells += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0a0a0f"/>`;
+                    }
+                }
+            }
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${size} ${size}" class="w-full h-full shape-rendering-crispEdges" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="${size}" height="${size}" fill="#ffffff"/>
+                    ${cells}
+                </svg>
+            `;
+        }
+
+        function processUpiPayment() {
+            const upiId = document.getElementById('upi-id-input').value.trim();
+            const errEl = document.getElementById('upi-error-msg');
+
+            if (!upiId || !upiId.includes('@') || upiId.length < 5) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            // Show Processing Spinner
+            document.getElementById('checkout-step-2').classList.add('hidden');
+            document.getElementById('checkout-processing').classList.remove('hidden');
+
+            setTimeout(() => {
+                const { total } = calculateTotals();
+                const custName = document.getElementById('cust-name').value.trim();
+                const custEmail = document.getElementById('cust-email').value.trim();
+                const orderId = 'WW-' + Math.floor(100000 + Math.random() * 900000);
+
+                lastOrderReceipt = {
+                    orderId,
+                    custName,
+                    custEmail,
+                    upiId,
+                    total,
+                    items: [...cart],
+                    date: new Date().toLocaleString('en-IN')
+                };
+
+                // Populate Confirmation Receipt
+                document.getElementById('receipt-order-id').textContent = '#' + orderId;
+                document.getElementById('receipt-name').textContent = custName;
+                document.getElementById('receipt-upi').textContent = upiId;
+                document.getElementById('receipt-amount').textContent = formatINR(total);
+                document.getElementById('receipt-items').innerHTML = cart.map(i =>
+                    `<div class="flex justify-between"><span>• ${i.title}</span><span>${formatINR(i.price)}</span></div>`
+                ).join('');
+
+                // Clear cart & show Step 3
+                cart = [];
+                updateCartUI();
+                setCheckoutStep(3);
+                lucide.createIcons();
+                showToast('UPI Payment Verified! License unlocked.', 'success');
+            }, 1800);
+        }
+
+        function downloadReceipt() {
+            if (!lastOrderReceipt) return;
+            const r = lastOrderReceipt;
+            const content = [
+                '====================================================',
+                '       WONDER WORLD ANIMATION STUDIO - LICENSE      ',
+                '====================================================',
+                `Order ID     : ${r.orderId}`,
+                `Date         : ${r.date}`,
+                `Licensee     : ${r.custName} (${r.custEmail})`,
+                `UPI VPA      : ${r.upiId}`,
+                `Total Paid   : INR ${r.total} (Incl. 18% GST)`,
+                '----------------------------------------------------',
+                'LICENSED PRODUCTIONS (4K HDR MASTER ACCESS):',
+                ...r.items.map(i => ` - ${i.title} [${i.category}] : INR ${i.price}`),
+                '----------------------------------------------------',
+                'Access Key   : WWS-4K-' + Math.random().toString(36).substring(2, 10).toUpperCase(),
+                'Status       : VERIFIED COMMERCIAL & STREAMING RIGHTS',
+                '===================================================='
+            ].join('\n');
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `WonderWorld_License_${r.orderId}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ---------------------------------------------------------------------
+        // 7. TOAST NOTIFICATION HELPER
+        // ---------------------------------------------------------------------
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const accent = type === 'error' ? 'border-rose-500/50 text-rose-200' :
+                           type === 'info' ? 'border-cyan-500/50 text-cyan-200' :
+                           'border-violet-500/50 text-white';
+
+            toast.className = `pointer-events-auto glass-panel px-4 py-3 rounded-xl border ${accent} shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-rose-400' : 'bg-cyan-400'}"></span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
