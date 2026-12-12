@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0f">
-<title>Wonder World Animation</title>
+<title>Wonder World Animation | Version 3.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,63 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#888b94;font-size:1
 #adminView{display:none;min-height:100vh;background:#0c0e14;padding:26px 0 60px}#adminView.active{display:block}#publicView.hidden{display:none}.adminTop{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.adminTop h1{font:30px "Playfair Display";margin:4px 0}.adminGrid{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}.panel h2{font:21px "Playfair Display";margin:0 0 17px}.field{margin-bottom:13px}.field label{display:block;color:#c7c6cc;font-size:10px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0c0e14;border:1px solid #343744;color:white;border-radius:8px;padding:10px;font-size:11px;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkline{display:flex;align-items:center;gap:8px;color:#ccc;font-size:11px;margin:12px 0}.formBtns{display:flex;gap:8px;flex-wrap:wrap}.contentHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.contentHead h2{margin:0}.statrow{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.stat{background:#0d1017;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:10px;color:var(--muted)}.stat b{display:block;font-size:18px;color:var(--gold2);margin-top:4px}.itemlist{display:grid;gap:9px}.item{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;padding:9px;background:#0d1017;border:1px solid var(--line);border-radius:10px}.item img{width:65px;height:55px;object-fit:cover;border-radius:6px}.item h3{font-size:12px;margin:0 0 4px}.item p{font-size:10px;color:var(--muted);margin:0}.itemBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}.smallbtn{font-size:9px;border:1px solid var(--line);background:#1a1d27;color:#ddd;border-radius:7px;padding:7px 9px}.smallbtn.danger{color:#f19b95}.status{font-size:9px;color:#9fdbad}.status.off{color:#e5b47a}.notice{font-size:10px;line-height:1.6;color:#c5b991;background:#2b2518;border:1px solid #66532e;padding:11px;border-radius:9px;margin-top:14px}.empty{font-size:11px;color:var(--muted);padding:20px;text-align:center}
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,1fr)}.links{gap:12px}.adminGrid{grid-template-columns:310px 1fr}}
 @media(max-width:700px){.wrap{width:calc(100% - 28px)}header{height:auto}.nav{min-height:70px;flex-wrap:wrap;padding:10px 0}.links{order:3;width:100%;overflow:auto;padding-bottom:8px}.links a{white-space:nowrap}.brand{font-size:17px}.search{width:110px}.hero{min-height:510px}.heroText{padding:65px 0}.hero h1{font-size:53px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.grid.wide{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr;padding:13px}.membership{align-items:flex-start;flex-direction:column}.adminGrid{grid-template-columns:1fr}.adminTop{align-items:flex-start;flex-wrap:wrap}.item{grid-template-columns:55px 1fr}.item img{width:55px;height:50px}.itemBtns{grid-column:2;justify-content:start}.adminTop h1{font-size:25px}}
-</style></head>
+</style>
+<style id="layout-upgrade-v31">
+/* Version 3.1 — fuller desktop canvas and balanced responsive layouts */
+:root{--bg:#08090e;--panel:#151823;--line:#343744}
+.wrap{width:min(1640px,calc(100% - 72px))}
+main.wrap{padding-top:52px}
+.hero{min-height:610px;background-position:center 46%}
+.heroText{max-width:680px}
+.hero p{max-width:560px;font-size:14px}
+.section{margin-bottom:68px}
+.head{margin-bottom:22px}
+.head h2{font-size:34px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:22px}
+.poster{box-shadow:0 12px 30px #0003}
+.card .info h3{font-size:13px}
+.card .info p{font-size:11px}
+.feature{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:34px;padding:28px}
+.feature h3{font-size:38px}
+.feature p{font-size:13px;max-width:600px}
+.membership{padding:38px 42px}
+#adminView .wrap{width:min(1640px,calc(100% - 72px))}
+.adminGrid{grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:24px}
+.panel{padding:24px;box-shadow:0 14px 34px #0002}
+.itemlist{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-content:start;gap:12px}
+.item{grid-template-columns:72px minmax(0,1fr);padding:12px;min-width:0}
+.item img{width:72px;height:64px}
+.itemBtns{grid-column:2;justify-content:flex-start}
+.item h3{font-size:13px}
+.stat{flex:1;min-width:110px;padding:13px 15px}
+.stat b{font-size:21px}
+footer .wrap{width:min(1640px,calc(100% - 72px))}
+@media(max-width:1100px){
+ .wrap,#adminView .wrap,footer .wrap{width:calc(100% - 44px)}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+ .grid.wide{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+ .adminGrid{grid-template-columns:minmax(285px,340px) minmax(0,1fr);gap:16px}
+ .itemlist{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .wrap,#adminView .wrap,footer .wrap{width:calc(100% - 28px)}
+ main.wrap{padding-top:34px}
+ .hero{min-height:510px}
+ .section{margin-bottom:48px}
+ .head h2{font-size:28px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .grid.wide{grid-template-columns:1fr}
+ .feature{grid-template-columns:1fr;gap:18px;padding:14px}
+ .feature h3{font-size:30px}
+ .membership{padding:25px 20px}
+ .adminGrid{grid-template-columns:1fr}
+ .itemlist{grid-template-columns:1fr}
+ .panel{padding:17px}
+}
+</style>
+
+</head>
 <body>
 <div id="publicView">
 <header><div class="wrap nav"><a class="brand" href="#">WONDER WORLD <small>ANIMATION</small></a><nav class="links"><a href="#home">Home</a><a href="#shorts">Short Stories</a><a href="#series">Series</a><a href="#films">Films</a><a href="#premium">Premium</a></nav><div class="navright"><input id="search" class="search" placeholder="Search stories…"><button class="btn gold" onclick="document.querySelector('#premium').scrollIntoView({behavior:'smooth'})">JOIN US</button><button class="btn admin-open" onclick="showAdmin()">ADMIN</button></div></div></header>
