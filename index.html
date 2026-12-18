@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090e">
+<meta name="theme-color" content="#090a0f">
 <title>Wonder World Animation | Stream Original Stories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        bg: '#08090e',
+        bg: '#090a0f',
         panel: '#12141d',
         panel2: '#1a1d28',
         gold: '#e4c17e',
@@ -33,7 +33,7 @@ tailwind.config = {
 </script>
 <style>
   :root {
-    --bg: #08090e;
+    --bg: #090a0f;
     --panel: #12141d;
     --panel2: #1a1d28;
     --gold: #e4c17e;
@@ -46,6 +46,7 @@ tailwind.config = {
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
+    padding: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: "DM Sans", sans-serif;
@@ -53,23 +54,85 @@ tailwind.config = {
   }
   /* Custom Scrollbar */
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: #08090e; }
+  ::-webkit-scrollbar-track { background: #090a0f; }
   ::-webkit-scrollbar-thumb { background: #2a2d3a; border-radius: 99px; }
   ::-webkit-scrollbar-thumb:hover { background: #e4c17e; }
-
-  /* Hide scrollbar for carousels */
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  /* Glass Nav */
+  /* Sticky Transparent-to-Solid Glass Navbar */
   .glass-nav {
-    background: linear-gradient(180deg, rgba(8,9,14,0.92) 0%, rgba(8,9,14,0.45) 75%, transparent 100%);
+    background: linear-gradient(180deg, rgba(9,10,15,0.88) 0%, rgba(9,10,15,0.35) 75%, transparent 100%);
     transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
   }
   .glass-nav.scrolled {
-    background: rgba(8,9,14,0.92);
+    background: rgba(9,10,15,0.94);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* Full-Bleed Hero Billboard */
+  #hero {
+    width: 100%;
+    min-height: 75vh;
+    max-height: 820px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+  @media (max-width: 767px) {
+    #hero { min-height: 60vh; }
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #090a0f 0%, rgba(9,10,15,0.86) 38%, rgba(9,10,15,0.28) 72%, rgba(9,10,15,0.35) 100%),
+      linear-gradient(0deg, #090a0f 0%, rgba(9,10,15,0.72) 18%, transparent 58%);
+  }
+
+  /* Main Container Width & Density */
+  .container-fluid {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 4%;
+  }
+  @media (max-width: 767px) {
+    .container-fluid { padding: 0 16px; }
+  }
+
+  /* Dense Responsive Content Grids */
+  .grid-wide {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .grid-portrait {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 639px) {
+    .grid-wide {
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .grid-portrait {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  .section-block {
+    margin-bottom: 36px;
+  }
+  @media (max-width: 767px) {
+    .section-block { margin-bottom: 28px; }
   }
 
   /* Gold Button */
@@ -81,44 +144,24 @@ tailwind.config = {
   }
   .btn-gold:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(228,193,126,0.3);
+    box-shadow: 0 8px 24px rgba(228,193,126,0.32);
   }
 
-  /* Netflix Carousel Cards */
-  .row-card {
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s 0.1s, box-shadow 0.32s ease;
-    position: relative;
+  /* Card Hover Polish */
+  .media-card {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
   }
-  .row-card:hover {
-    transform: scale(1.06) translateY(-6px);
-    z-index: 25;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.75);
+  .media-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.65);
+    border-color: rgba(228,193,126,0.45);
   }
-  .row-card .card-overlay {
+  .media-card .card-overlay {
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.22s ease;
   }
-  .row-card:hover .card-overlay {
+  .media-card:hover .card-overlay {
     opacity: 1;
-  }
-
-  /* Carousel Arrows */
-  .carousel-arrow {
-    opacity: 0;
-    transition: opacity 0.25s ease, background 0.2s ease;
-  }
-  .carousel-wrap:hover .carousel-arrow {
-    opacity: 1;
-  }
-  @media (max-width: 768px) {
-    .carousel-arrow { display: none; }
-  }
-
-  /* Hero Fade */
-  .hero-fade {
-    background:
-      linear-gradient(90deg, #08090e 0%, rgba(8,9,14,0.88) 38%, rgba(8,9,14,0.22) 78%, rgba(8,9,14,0.4) 100%),
-      linear-gradient(0deg, #08090e 0%, rgba(8,9,14,0.65) 18%, transparent 55%);
   }
 
   /* Dropzone */
@@ -132,12 +175,11 @@ tailwind.config = {
     background: rgba(228,193,126,0.08);
   }
 
-  /* Subtle shimmer for toast/badges */
   @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .animate-in { animation: fadeSlideUp 0.28s ease forwards; }
+  .animate-in { animation: fadeSlideUp 0.26s ease forwards; }
 </style>
 </head>
 <body class="bg-bg text-ink antialiased selection:bg-gold selection:text-black">
@@ -148,257 +190,202 @@ tailwind.config = {
 <!-- ==================== PUBLIC STREAMING VIEW ==================== -->
 <div id="publicView" class="min-h-screen flex flex-col">
 
-  <!-- Sticky Glassmorphism Navigation -->
-  <header id="mainHeader" class="glass-nav fixed top-0 inset-x-0 z-40 h-16 md:h-20 px-4 md:px-10 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-6 lg:gap-9 min-w-0">
-      <a href="#home" class="flex flex-col leading-none shrink-0 group">
-        <span class="font-serif text-lg md:text-2xl font-semibold tracking-wider text-gold2 group-hover:text-white transition">WONDER WORLD</span>
-        <span class="text-[8px] md:text-[9px] font-bold tracking-[0.38em] text-muted mt-1">ANIMATION</span>
-      </a>
-      <nav class="hidden lg:flex items-center gap-6 text-[13px] text-zinc-300 font-medium">
-        <a href="#home" class="hover:text-gold2 transition">Home</a>
-        <a href="#shortsRow" class="hover:text-gold2 transition">Short Stories</a>
-        <a href="#seriesRow" class="hover:text-gold2 transition">Series</a>
-        <a href="#filmsRow" class="hover:text-gold2 transition">Films</a>
-        <a href="#myListRow" class="hover:text-gold2 transition">My List</a>
-        <button onclick="openMembershipModal()" class="hover:text-gold2 transition">Membership</button>
-      </nav>
-    </div>
-
-    <div class="flex items-center gap-2 md:gap-3 shrink-0">
-      <!-- Expandable Search -->
-      <div class="relative flex items-center">
-        <input id="searchInput" type="text" placeholder="Titles, genres…"
-          class="w-28 sm:w-40 md:w-52 focus:w-44 sm:focus:w-64 transition-all duration-300 bg-panel/90 border border-line focus:border-gold rounded-full py-2 pl-9 pr-3 text-xs text-white placeholder-muted outline-none">
-        <svg class="w-4 h-4 text-muted absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  <!-- Sticky Transparent-to-Solid Navigation -->
+  <header id="mainHeader" class="glass-nav fixed top-0 inset-x-0 z-40 h-16 md:h-20">
+    <div class="container-fluid h-full flex items-center justify-between gap-3">
+      <div class="flex items-center gap-5 lg:gap-8 min-w-0">
+        <a href="#hero" class="flex flex-col leading-none shrink-0 group">
+          <span class="font-serif text-base sm:text-lg md:text-2xl font-semibold tracking-wider text-gold2 group-hover:text-white transition">WONDER WORLD</span>
+          <span class="text-[8px] font-bold tracking-[0.36em] text-muted mt-0.5">ANIMATION</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6 text-[13px] text-zinc-200 font-medium">
+          <a href="#hero" class="hover:text-gold2 transition">Home</a>
+          <a href="#seriesRow" class="hover:text-gold2 transition">Series</a>
+          <a href="#shortsRow" class="hover:text-gold2 transition">Short Stories</a>
+          <a href="#filmsRow" class="hover:text-gold2 transition">Films</a>
+          <a href="#myListRow" class="hover:text-gold2 transition">My List</a>
+          <button onclick="openMembershipModal()" class="hover:text-gold2 transition">Membership</button>
+        </nav>
       </div>
 
-      <!-- Admin Upload Button -->
-      <button onclick="showAdmin()" class="hidden sm:inline-flex items-center gap-1.5 bg-panel2 hover:bg-zinc-800 border border-line rounded-full px-3.5 py-2 text-[11px] font-semibold tracking-wide transition">
-        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg>
-        Admin
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="relative flex items-center">
+          <input id="searchInput" type="text" placeholder="Search…"
+            class="w-24 sm:w-36 md:w-52 focus:w-36 sm:focus:w-56 md:focus:w-64 transition-all duration-300 bg-panel/85 border border-line focus:border-gold rounded-full py-1.5 md:py-2 pl-8 pr-3 text-xs text-white placeholder-muted outline-none">
+          <svg class="w-3.5 h-3.5 text-muted absolute left-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
 
-      <!-- Member Profile / Upgrade -->
-      <button id="profileNavBtn" onclick="openProfileModal()" class="inline-flex items-center gap-2 rounded-full pl-1 pr-3 py-1 bg-panel2 hover:bg-zinc-800 border border-line transition">
-        <span id="navAvatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-gold2 to-amber-700 text-black font-bold text-xs grid place-items-center">G</span>
-        <span id="navPlanLabel" class="hidden md:inline text-[11px] font-semibold text-gold2">Free</span>
-      </button>
+        <button onclick="showAdmin()" class="hidden sm:inline-flex items-center gap-1.5 bg-panel2/90 hover:bg-zinc-800 border border-line rounded-full px-3 py-1.5 md:py-2 text-[11px] font-semibold transition">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg>
+          Admin
+        </button>
+
+        <button onclick="openProfileModal()" class="inline-flex items-center gap-1.5 rounded-full p-0.5 sm:pl-1 sm:pr-2.5 sm:py-1 bg-panel2/90 hover:bg-zinc-800 border border-line transition">
+          <span id="navAvatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-gold2 to-amber-700 text-black font-bold text-xs grid place-items-center">F</span>
+          <span id="navPlanLabel" class="hidden md:inline text-[11px] font-semibold text-gold2">Free</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Full-Bleed Cinematic Hero Billboard -->
-  <section id="home" class="relative w-full min-h-[76vh] md:min-h-[86vh] flex items-end pb-14 md:pb-24 pt-28 overflow-hidden">
-    <img id="heroBackdrop" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85" alt="Featured Animation" class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700">
-    <div class="hero-fade absolute inset-0"></div>
+  <!-- Full-Bleed Hero Billboard (Edge-to-Edge under Navbar) -->
+  <section id="hero" style="background-image: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85');">
+    <div class="hero-overlay"></div>
+    <div class="container-fluid relative z-10 pb-10 md:pb-16 pt-24">
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded bg-gold/20 border border-gold/50 text-gold2 text-[10px] font-bold tracking-[0.2em] uppercase">Original Animated Series</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[10px] font-semibold text-zinc-200">4K</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[10px] font-semibold text-zinc-200">HDR</span>
+          <span class="text-xs font-medium text-zinc-300">2026 · 2 Seasons</span>
+        </div>
 
-    <div class="relative z-10 w-full px-4 md:px-12 max-w-4xl">
-      <div class="flex flex-wrap items-center gap-2.5 mb-4">
-        <span class="px-2.5 py-1 rounded bg-gold/20 border border-gold/40 text-gold2 text-[10px] font-bold tracking-[0.2em] uppercase">Wonder World Original</span>
-        <span id="heroMatch" class="text-xs font-bold text-emerald-400">98% Match</span>
-        <span id="heroMeta" class="text-xs text-zinc-300">2026 · 4K UHD · Fantasy</span>
-      </div>
+        <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.03] tracking-tight text-white drop-shadow-lg">
+          Worlds Unwritten
+        </h1>
 
-      <h1 id="heroTitle" class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.03] tracking-tight text-white drop-shadow-lg">
-        Worlds <em class="text-gold2">Unwritten</em>
-      </h1>
+        <p id="heroDesc" class="mt-3 md:mt-4 text-xs sm:text-sm md:text-base text-zinc-200/95 leading-relaxed max-w-xl">
+          A young dreamer discovers that every choice opens a different door. Embark on an unforgettable animated journey through courage, identity, and mysterious floating realms.
+        </p>
 
-      <p id="heroDesc" class="mt-4 md:mt-5 text-sm md:text-base text-zinc-300 max-w-xl leading-relaxed">
-        A young dreamer discovers that every choice opens a different door. Embark on an unforgettable animated journey through courage, identity, and mysterious worlds.
-      </p>
-
-      <div class="mt-7 flex flex-wrap items-center gap-3">
-        <button id="heroPlayBtn" onclick="playFeaturedHero()" class="btn-gold px-6 md:px-8 py-3 rounded-full text-xs md:text-sm tracking-wide inline-flex items-center gap-2">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          PLAY NOW
-        </button>
-        <button id="heroInfoBtn" onclick="openHeroDetails()" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white px-5 md:px-6 py-3 rounded-full text-xs md:text-sm font-semibold inline-flex items-center gap-2 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
-          MORE INFO
-        </button>
-        <button id="heroListBtn" onclick="toggleHeroMyList()" class="bg-panel/70 hover:bg-panel border border-line text-gold2 px-4 py-3 rounded-full text-xs md:text-sm font-semibold inline-flex items-center gap-1.5 transition">
-          <span id="heroListIcon">+</span> My List
-        </button>
+        <div class="mt-5 md:mt-7 flex flex-wrap items-center gap-2.5 md:gap-3">
+          <button onclick="playFeaturedHero()" class="btn-gold px-5 sm:px-7 py-2.5 md:py-3 rounded-full text-xs md:text-sm tracking-wide inline-flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Play
+          </button>
+          <button onclick="openHeroDetails()" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white px-5 py-2.5 md:py-3 rounded-full text-xs md:text-sm font-semibold inline-flex items-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+            More Info
+          </button>
+          <button onclick="toggleHeroMyList()" class="bg-panel/75 hover:bg-panel border border-line text-gold2 px-4 py-2.5 md:py-3 rounded-full text-xs md:text-sm font-semibold inline-flex items-center gap-1.5 transition">
+            <span id="heroListIcon">+</span> My List
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Mobile Secondary Nav Pills -->
-  <div class="lg:hidden px-4 -mt-6 mb-4 relative z-20 flex gap-2 overflow-x-auto no-scrollbar">
-    <a href="#shortsRow" class="shrink-0 bg-panel border border-line rounded-full px-4 py-1.5 text-xs text-zinc-200">Short Stories</a>
-    <a href="#seriesRow" class="shrink-0 bg-panel border border-line rounded-full px-4 py-1.5 text-xs text-zinc-200">Series</a>
-    <a href="#filmsRow" class="shrink-0 bg-panel border border-line rounded-full px-4 py-1.5 text-xs text-zinc-200">Films</a>
-    <a href="#myListRow" class="shrink-0 bg-panel border border-line rounded-full px-4 py-1.5 text-xs text-zinc-200">My List</a>
-    <button onclick="openMembershipModal()" class="shrink-0 bg-gold/15 border border-gold/40 rounded-full px-4 py-1.5 text-xs text-gold2">Membership</button>
-    <button onclick="showAdmin()" class="shrink-0 bg-panel2 border border-line rounded-full px-4 py-1.5 text-xs text-zinc-200">Admin Upload</button>
-  </div>
+  <!-- Main Content Area (padding-top: 0 so hero sits flush above) -->
+  <main class="flex-1 pt-0 pb-14 relative z-10">
+    <div class="container-fluid">
 
-  <!-- Main Netflix-Style Content Rows -->
-  <main class="flex-1 px-4 md:px-12 pb-20 space-y-12 md:space-y-14 relative z-10 -mt-2 md:-mt-10">
-
-    <!-- Category Filter Pills -->
-    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button data-cat="All" class="cat-chip active bg-gold text-black border border-gold px-4 py-1.5 rounded-full text-xs font-bold transition">All</button>
-        <button data-cat="Fantasy" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition">Fantasy</button>
-        <button data-cat="Kids" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition">Kids</button>
-        <button data-cat="Adventure" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition">Adventure</button>
-        <button data-cat="Heartwarming" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition">Heartwarming</button>
-        <button data-cat="Sci-Fi" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition">Sci-Fi</button>
+      <!-- Mobile Scrollable Quick Nav Pills -->
+      <div class="lg:hidden flex gap-2 overflow-x-auto no-scrollbar py-3">
+        <a href="#seriesRow" class="shrink-0 bg-panel border border-line rounded-full px-3.5 py-1.5 text-xs text-zinc-200">Series</a>
+        <a href="#shortsRow" class="shrink-0 bg-panel border border-line rounded-full px-3.5 py-1.5 text-xs text-zinc-200">Short Stories</a>
+        <a href="#filmsRow" class="shrink-0 bg-panel border border-line rounded-full px-3.5 py-1.5 text-xs text-zinc-200">Films</a>
+        <a href="#myListRow" class="shrink-0 bg-panel border border-line rounded-full px-3.5 py-1.5 text-xs text-zinc-200">My List</a>
+        <button onclick="openMembershipModal()" class="shrink-0 bg-gold/15 border border-gold/40 rounded-full px-3.5 py-1.5 text-xs text-gold2">Membership</button>
+        <button onclick="showAdmin()" class="shrink-0 bg-panel2 border border-line rounded-full px-3.5 py-1.5 text-xs text-zinc-200">Admin</button>
       </div>
-      <div id="searchStatus" class="hidden text-xs text-gold2"></div>
-    </div>
 
-    <!-- Search Results Grid (Visible only when searching) -->
-    <section id="searchSection" class="hidden">
-      <h2 class="font-serif text-xl md:text-2xl font-semibold mb-4">Search Results</h2>
-      <div id="searchGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
-    </section>
+      <!-- Category Filter Chips -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-4 mb-2">
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-cat="All" class="cat-chip bg-gold text-black border border-gold px-4 py-1.5 rounded-full text-xs font-bold transition shrink-0">All</button>
+          <button data-cat="Fantasy" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition shrink-0">Fantasy</button>
+          <button data-cat="Kids" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition shrink-0">Kids</button>
+          <button data-cat="Adventure" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition shrink-0">Adventure</button>
+          <button data-cat="Heartwarming" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition shrink-0">Heartwarming</button>
+          <button data-cat="Sci-Fi" class="cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition shrink-0">Sci-Fi</button>
+        </div>
+        <div id="searchStatus" class="hidden text-xs text-gold2"></div>
+      </div>
 
-    <!-- Continue Watching Row -->
-    <section id="continueRow" class="carousel-wrap relative hidden">
-      <div class="flex items-end justify-between mb-3.5">
-        <div>
+      <!-- Search Results Grid -->
+      <section id="searchSection" class="hidden section-block">
+        <h2 class="font-serif text-xl md:text-2xl font-semibold mb-3">Search Results</h2>
+        <div id="searchGrid" class="grid-wide"></div>
+      </section>
+
+      <!-- Continue Watching (4 items with progress bars) -->
+      <section id="continueRow" class="section-block hidden">
+        <div class="mb-3">
           <h2 class="font-serif text-xl md:text-2xl font-semibold text-white">Continue Watching</h2>
           <p class="text-[11px] text-muted mt-0.5">Pick up right where you left off</p>
         </div>
-      </div>
-      <div class="relative group">
-        <button onclick="scrollCarousel('continueTrack', -1)" class="carousel-arrow hidden md:grid place-items-center absolute left-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-r from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <div id="continueTrack" class="flex gap-3.5 overflow-x-auto no-scrollbar scroll-smooth pb-3 pt-1"></div>
-        <button onclick="scrollCarousel('continueTrack', 1)" class="carousel-arrow hidden md:grid place-items-center absolute right-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-l from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-    </section>
+        <div id="continueGrid" class="grid-wide"></div>
+      </section>
 
-    <!-- Trending Now Row -->
-    <section id="trendingRow" class="carousel-wrap relative">
-      <div class="flex items-end justify-between mb-3.5">
-        <div>
-          <h2 class="font-serif text-xl md:text-2xl font-semibold text-white">Trending Now</h2>
-          <p class="text-[11px] text-muted mt-0.5">Most watched animated originals this week</p>
-        </div>
-      </div>
-      <div class="relative">
-        <button onclick="scrollCarousel('trendingTrack', -1)" class="carousel-arrow hidden md:grid place-items-center absolute left-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-r from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <div id="trendingTrack" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-4 pt-2"></div>
-        <button onclick="scrollCarousel('trendingTrack', 1)" class="carousel-arrow hidden md:grid place-items-center absolute right-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-l from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Short Stories (9:16 Portrait) Row -->
-    <section id="shortsRow" class="carousel-wrap relative scroll-mt-24">
-      <div class="flex items-end justify-between mb-3.5">
-        <div>
-          <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-gold">9:16 Vertical Experience</span>
-          <h2 class="font-serif text-xl md:text-2xl font-semibold text-white mt-0.5">Short Stories</h2>
-        </div>
-      </div>
-      <div class="relative">
-        <button onclick="scrollCarousel('shortsTrack', -1)" class="carousel-arrow hidden md:grid place-items-center absolute left-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-r from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <div id="shortsTrack" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-4 pt-2"></div>
-        <button onclick="scrollCarousel('shortsTrack', 1)" class="carousel-arrow hidden md:grid place-items-center absolute right-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-l from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Original Series Episodes Row -->
-    <section id="seriesRow" class="carousel-wrap relative scroll-mt-24">
-      <div class="flex items-end justify-between mb-3.5">
-        <div>
+      <!-- Original Series Episodes (6 rich episodes) -->
+      <section id="seriesRow" class="section-block scroll-mt-24">
+        <div class="mb-3">
           <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-gold">Binge-Worthy Chapters</span>
           <h2 class="font-serif text-xl md:text-2xl font-semibold text-white mt-0.5">Original Series Episodes</h2>
         </div>
-      </div>
-      <div class="relative">
-        <button onclick="scrollCarousel('seriesTrack', -1)" class="carousel-arrow hidden md:grid place-items-center absolute left-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-r from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <div id="seriesTrack" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-4 pt-2"></div>
-        <button onclick="scrollCarousel('seriesTrack', 1)" class="carousel-arrow hidden md:grid place-items-center absolute right-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-l from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-    </section>
+        <div id="seriesGrid" class="grid-wide"></div>
+      </section>
 
-    <!-- Animated Films (16:9 Widescreen) Row -->
-    <section id="filmsRow" class="carousel-wrap relative scroll-mt-24">
-      <div class="flex items-end justify-between mb-3.5">
-        <div>
+      <!-- Short Stories (8 portrait 9:16 cards) -->
+      <section id="shortsRow" class="section-block scroll-mt-24">
+        <div class="mb-3">
+          <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-gold">9:16 Vertical Experience</span>
+          <h2 class="font-serif text-xl md:text-2xl font-semibold text-white mt-0.5">Short Stories</h2>
+        </div>
+        <div id="shortsGrid" class="grid-portrait"></div>
+      </section>
+
+      <!-- Animated Films (6 widescreen 16:9 films) -->
+      <section id="filmsRow" class="section-block scroll-mt-24">
+        <div class="mb-3">
           <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-gold">16:9 Cinema Format</span>
           <h2 class="font-serif text-xl md:text-2xl font-semibold text-white mt-0.5">Animated Films</h2>
         </div>
-      </div>
-      <div class="relative">
-        <button onclick="scrollCarousel('filmsTrack', -1)" class="carousel-arrow hidden md:grid place-items-center absolute left-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-r from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <div id="filmsTrack" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-4 pt-2"></div>
-        <button onclick="scrollCarousel('filmsTrack', 1)" class="carousel-arrow hidden md:grid place-items-center absolute right-0 top-0 bottom-0 w-12 z-30 bg-gradient-to-l from-bg via-bg/80 to-transparent text-white hover:text-gold2">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-    </section>
+        <div id="filmsGrid" class="grid-wide"></div>
+      </section>
 
-    <!-- My List Row -->
-    <section id="myListRow" class="carousel-wrap relative scroll-mt-24 hidden">
-      <div class="flex items-end justify-between mb-3.5">
-        <div>
+      <!-- My List -->
+      <section id="myListRow" class="section-block scroll-mt-24 hidden">
+        <div class="mb-3">
           <h2 class="font-serif text-xl md:text-2xl font-semibold text-white">My List</h2>
           <p class="text-[11px] text-muted mt-0.5">Saved stories and films for later</p>
         </div>
-      </div>
-      <div id="myListTrack" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-4 pt-2"></div>
-    </section>
+        <div id="myListGrid" class="grid-wide"></div>
+      </section>
 
-    <!-- Membership Callout Banner -->
-    <section class="rounded-2xl border border-gold/40 p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" style="background: radial-gradient(circle at 90% 15%, rgba(228,193,126,0.18), transparent 45%), #12141d;">
-      <div class="max-w-2xl">
-        <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-gold">Support Independent Animation</span>
-        <h2 class="font-serif text-2xl md:text-4xl font-semibold mt-2 text-white">Unlock 4K Films & Ad-Free Originals</h2>
-        <p class="text-xs md:text-sm text-zinc-300 mt-2 leading-relaxed">
-          Upgrade to <b class="text-gold2">Gold Member</b> or <b class="text-gold2">Studio VIP</b> with instant simulated UPI (PhonePe, GPay, Paytm) or Card checkout.
-        </p>
-      </div>
-      <button onclick="openMembershipModal()" class="btn-gold px-7 py-3.5 rounded-full text-xs tracking-wider uppercase shrink-0">
-        View Plans & Upgrade ↗
-      </button>
-    </section>
+      <!-- Membership Banner -->
+      <section class="rounded-2xl border border-gold/40 p-6 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-5" style="background: radial-gradient(circle at 90% 15%, rgba(228,193,126,0.18), transparent 45%), #12141d;">
+        <div class="max-w-2xl">
+          <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-gold">Support Independent Animation</span>
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold mt-1.5 text-white">Unlock 4K Films & Ad-Free Originals</h2>
+          <p class="text-xs md:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+            Upgrade to <b class="text-gold2">Gold Member</b> or <b class="text-gold2">Studio VIP</b> with instant simulated UPI (PhonePe, GPay, Paytm) or Card checkout.
+          </p>
+        </div>
+        <button onclick="openMembershipModal()" class="btn-gold px-7 py-3 rounded-full text-xs tracking-wider uppercase shrink-0">
+          View Plans & Upgrade ↗
+        </button>
+      </section>
+
+    </div>
   </main>
 
-  <footer class="border-t border-line py-8 px-4 md:px-12 text-xs text-muted flex flex-col sm:flex-row items-center justify-between gap-3">
-    <div>© <span id="year"></span> <b class="text-gold2 tracking-wider">WONDER WORLD ANIMATION</b> · Made with imagination.</div>
-    <div class="text-[11px] text-zinc-500">Demo streaming platform · UPI/Card checkout is a frontend simulation ready for backend API integration.</div>
+  <footer class="border-t border-line py-7 text-xs text-muted">
+    <div class="container-fluid flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© <span id="year"></span> <b class="text-gold2 tracking-wider">WONDER WORLD ANIMATION</b> · Made with imagination.</div>
+      <div class="text-[11px] text-zinc-500">Demo streaming platform · UPI/Card checkout is simulated locally.</div>
+    </div>
   </footer>
 </div>
 
 <!-- ==================== ADMIN CMS VIEW ==================== -->
 <div id="adminView" class="hidden min-h-screen bg-[#0a0c12] pb-20">
-  <!-- Admin Header -->
-  <div class="sticky top-0 z-30 bg-[#0a0c12]/95 backdrop-blur-md border-b border-line px-4 md:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
-    <div>
-      <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-gold">Creator Workspace</span>
-      <h1 class="font-serif text-xl md:text-2xl font-semibold text-white">Admin Studio & Video Uploader</h1>
-    </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <button onclick="exportData()" class="px-3.5 py-2 rounded-full border border-gold/50 text-gold2 hover:bg-gold/10 text-[11px] font-semibold transition">Export JSON</button>
-      <button onclick="document.getElementById('importFile').click()" class="px-3.5 py-2 rounded-full border border-line bg-panel2 hover:bg-zinc-800 text-zinc-200 text-[11px] font-semibold transition">Import JSON</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
-      <button onclick="showPublic()" class="btn-gold px-4 py-2 rounded-full text-[11px] tracking-wide">← Back to Streaming</button>
+  <div class="sticky top-0 z-30 bg-[#0a0c12]/95 backdrop-blur-md border-b border-line py-4">
+    <div class="container-fluid flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-gold">Creator Workspace</span>
+        <h1 class="font-serif text-xl md:text-2xl font-semibold text-white">Admin Studio & Video Uploader</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportData()" class="px-3.5 py-2 rounded-full border border-gold/50 text-gold2 hover:bg-gold/10 text-[11px] font-semibold transition">Export JSON</button>
+        <button onclick="document.getElementById('importFile').click()" class="px-3.5 py-2 rounded-full border border-line bg-panel2 hover:bg-zinc-800 text-zinc-200 text-[11px] font-semibold transition">Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+        <button onclick="showPublic()" class="btn-gold px-4 py-2 rounded-full text-[11px] tracking-wide">← Back to Streaming</button>
+      </div>
     </div>
   </div>
 
-  <div class="max-w-[1600px] mx-auto px-4 md:px-10 pt-8 space-y-6">
+  <div class="container-fluid pt-7 space-y-6">
     <!-- Stats Bar -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
       <div class="bg-panel border border-line rounded-xl p-4">
@@ -418,29 +405,25 @@ tailwind.config = {
         <div id="statPrem" class="text-2xl font-bold text-purple-300 mt-1">0</div>
       </div>
       <div class="bg-panel border border-line rounded-xl p-4 col-span-2 sm:col-span-1">
-        <div class="text-[11px] text-muted">Browser Storage Used</div>
+        <div class="text-[11px] text-muted">Browser Storage</div>
         <div id="statStorage" class="text-2xl font-bold text-white mt-1">0 MB</div>
       </div>
     </div>
 
-    <!-- Admin Main Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
       <!-- Upload Form -->
       <section class="lg:col-span-5 xl:col-span-4 bg-panel border border-line rounded-2xl p-5 md:p-6">
         <h2 id="formHeading" class="font-serif text-xl font-semibold mb-4 text-white">Upload New Content</h2>
-        <form id="contentForm" class="space-y-4">
+        <form id="contentForm" class="space-y-3.5">
           <input type="hidden" id="editId">
-
           <div>
             <label class="block text-[11px] text-zinc-300 mb-1">Title *</label>
-            <input id="fTitle" required placeholder="e.g. The Little Astronaut" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+            <input id="fTitle" required placeholder="e.g. The Little Astronaut" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none">
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] text-zinc-300 mb-1">Content Type</label>
-              <select id="fKind" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+              <select id="fKind" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none">
                 <option>Short Story</option>
                 <option>Series Episode</option>
                 <option>Animated Film</option>
@@ -449,17 +432,16 @@ tailwind.config = {
             </div>
             <div>
               <label class="block text-[11px] text-zinc-300 mb-1">Format *</label>
-              <select id="fFormat" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+              <select id="fFormat" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none">
                 <option value="portrait">Portrait (9:16)</option>
                 <option value="landscape">Widescreen (16:9)</option>
               </select>
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] text-zinc-300 mb-1">Category</label>
-              <select id="fCategory" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+              <select id="fCategory" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none">
                 <option>Fantasy</option>
                 <option>Kids</option>
                 <option>Adventure</option>
@@ -468,113 +450,83 @@ tailwind.config = {
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-300 mb-1">Duration Label</label>
-              <input id="fDuration" placeholder="e.g. 04:20" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+              <label class="block text-[11px] text-zinc-300 mb-1">Duration</label>
+              <input id="fDuration" placeholder="e.g. 04:20" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none">
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] text-zinc-300 mb-1">Series Name (optional)</label>
-              <input id="fSeries" placeholder="e.g. Worlds Unwritten" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+              <label class="block text-[11px] text-zinc-300 mb-1">Series Name</label>
+              <input id="fSeries" placeholder="Worlds Unwritten" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none">
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-300 mb-1">Episode # (optional)</label>
-              <input id="fEpisode" type="number" min="1" placeholder="1" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2.5 text-xs text-white outline-none">
+              <label class="block text-[11px] text-zinc-300 mb-1">Episode #</label>
+              <input id="fEpisode" type="number" min="1" placeholder="1" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none">
             </div>
           </div>
-
-          <!-- Poster Drag & Drop -->
           <div>
-            <label class="block text-[11px] text-zinc-300 mb-1">Poster Image (JPG, PNG, WebP)</label>
-            <div id="posterDropzone" class="dropzone rounded-xl p-3.5 text-center cursor-pointer" onclick="document.getElementById('fPosterFile').click()">
+            <label class="block text-[11px] text-zinc-300 mb-1">Poster Image</label>
+            <div id="posterDropzone" class="dropzone rounded-xl p-3 text-center cursor-pointer" onclick="document.getElementById('fPosterFile').click()">
               <input id="fPosterFile" type="file" accept="image/*" hidden>
-              <div id="posterPreviewWrap" class="hidden mb-2">
-                <img id="posterPreviewImg" src="" alt="Preview" class="h-24 mx-auto rounded-lg object-cover border border-line">
-              </div>
-              <p id="posterDropText" class="text-[11px] text-muted">Drag & drop poster here or <span class="text-gold2 underline">browse</span></p>
+              <div id="posterPreviewWrap" class="hidden mb-2"><img id="posterPreviewImg" src="" alt="Preview" class="h-20 mx-auto rounded-lg object-cover border border-line"></div>
+              <p id="posterDropText" class="text-[11px] text-muted">Drag & drop poster or <span class="text-gold2 underline">browse</span></p>
             </div>
-            <input id="fPosterUrl" type="url" placeholder="Or paste Poster Image URL (https://…)" class="mt-2 w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-[11px] text-white outline-none">
+            <input id="fPosterUrl" type="url" placeholder="Or paste Poster URL (https://…)" class="mt-2 w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-[11px] text-white outline-none">
           </div>
-
-          <!-- Video Drag & Drop -->
           <div>
-            <label class="block text-[11px] text-zinc-300 mb-1">Video File (MP4, WebM, MOV — stored in IndexedDB)</label>
-            <div id="videoDropzone" class="dropzone rounded-xl p-3.5 text-center cursor-pointer" onclick="document.getElementById('fVideoFile').click()">
+            <label class="block text-[11px] text-zinc-300 mb-1">Video File (IndexedDB)</label>
+            <div id="videoDropzone" class="dropzone rounded-xl p-3 text-center cursor-pointer" onclick="document.getElementById('fVideoFile').click()">
               <input id="fVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>
-              <p id="videoDropText" class="text-[11px] text-muted">Drag & drop video here or <span class="text-gold2 underline">browse</span></p>
-              <p class="text-[10px] text-zinc-500 mt-1">Stored locally in browser for instant playback</p>
+              <p id="videoDropText" class="text-[11px] text-muted">Drag & drop video or <span class="text-gold2 underline">browse</span></p>
             </div>
-            <input id="fVideoUrl" type="url" placeholder="Or paste Cloud-hosted Video URL (https://…/video.mp4)" class="mt-2 w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-[11px] text-white outline-none">
+            <input id="fVideoUrl" type="url" placeholder="Or paste Video URL (https://…/video.mp4)" class="mt-2 w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-[11px] text-white outline-none">
           </div>
-
           <div>
             <label class="block text-[11px] text-zinc-300 mb-1">Description</label>
-            <textarea id="fDesc" rows="3" placeholder="Synopsis for viewers…" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none resize-y"></textarea>
+            <textarea id="fDesc" rows="2" placeholder="Synopsis…" class="w-full bg-[#0b0d14] border border-line focus:border-gold rounded-lg px-3 py-2 text-xs text-white outline-none resize-y"></textarea>
           </div>
-
-          <div class="space-y-2 pt-1 text-xs text-zinc-200">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="fPublished" type="checkbox" checked class="accent-amber-400">
-              Published on public website
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="fFeatured" type="checkbox" class="accent-amber-400">
-              Featured in Hero Billboard
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="fPremium" type="checkbox" class="accent-amber-400">
-              Premium Membership Required
-            </label>
+          <div class="space-y-1.5 text-xs text-zinc-200">
+            <label class="flex items-center gap-2 cursor-pointer"><input id="fPublished" type="checkbox" checked class="accent-amber-400"> Published</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="fFeatured" type="checkbox" class="accent-amber-400"> Featured in Hero Billboard</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="fPremium" type="checkbox" class="accent-amber-400"> Premium Membership Required</label>
           </div>
-
-          <!-- Simulated Upload Progress -->
-          <div id="uploadProgressWrap" class="hidden space-y-1.5">
-            <div class="flex justify-between text-[11px] text-gold2">
-              <span id="uploadProgressLabel">Uploading & processing…</span>
-              <span id="uploadProgressPct">0%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
-              <div id="uploadProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-gold2 w-0 transition-all duration-150"></div>
-            </div>
+          <div id="uploadProgressWrap" class="hidden space-y-1">
+            <div class="flex justify-between text-[11px] text-gold2"><span>Uploading…</span><span id="uploadProgressPct">0%</span></div>
+            <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden"><div id="uploadProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-gold2 w-0 transition-all duration-150"></div></div>
           </div>
-
-          <div class="flex gap-2 pt-2">
-            <button type="submit" id="saveBtn" class="btn-gold flex-1 py-3 rounded-full text-xs tracking-wide uppercase">Save Animation</button>
-            <button type="button" onclick="resetAdminForm()" class="px-4 py-3 rounded-full bg-panel2 border border-line text-xs text-zinc-300 hover:bg-zinc-800">Clear</button>
+          <div class="flex gap-2 pt-1">
+            <button type="submit" id="saveBtn" class="btn-gold flex-1 py-2.5 rounded-full text-xs uppercase tracking-wide">Save Animation</button>
+            <button type="button" onclick="resetAdminForm()" class="px-4 py-2.5 rounded-full bg-panel2 border border-line text-xs text-zinc-300">Clear</button>
           </div>
         </form>
       </section>
 
-      <!-- Content Library Grid -->
+      <!-- Library Grid -->
       <section class="lg:col-span-7 xl:col-span-8 bg-panel border border-line rounded-2xl p-5 md:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex items-center justify-between mb-4">
           <h2 class="font-serif text-xl font-semibold text-white">Content Library</h2>
           <span id="libraryCountLabel" class="text-xs text-muted">0 items</span>
         </div>
-        <div id="adminLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="adminLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </section>
     </div>
   </div>
 </div>
 
-<!-- ==================== VIDEO PLAYER & DETAILS MODAL ==================== -->
+<!-- ==================== VIDEO PLAYER MODAL ==================== -->
 <div id="playerModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm items-center justify-center p-3 md:p-6" onclick="if(event.target===this)closePlayer()">
   <div class="w-full max-w-5xl bg-panel border border-line rounded-2xl overflow-hidden shadow-2xl animate-in max-h-[95vh] flex flex-col">
-    <!-- Top bar -->
-    <div class="flex items-center justify-between px-4 md:px-6 py-3.5 border-b border-line bg-[#0d0f17]">
+    <div class="flex items-center justify-between px-4 md:px-6 py-3 border-b border-line bg-[#0d0f17]">
       <div class="min-w-0">
         <div id="playerTitle" class="font-serif text-lg md:text-xl font-semibold text-white truncate">Now Playing</div>
         <div id="playerSub" class="text-[11px] text-muted truncate">Wonder World Animation</div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Quality Selector UI -->
         <select id="playerQuality" onchange="showToast('Stream quality set to ' + this.value)" class="bg-panel2 border border-line rounded-lg px-2 py-1 text-[11px] text-gold2 outline-none">
           <option value="1080p HD">1080p HD</option>
           <option value="4K UHD">4K UHD</option>
           <option value="720p">720p</option>
         </select>
-        <!-- Speed Selector -->
         <select id="playerSpeed" onchange="setPlaybackSpeed(this.value)" class="bg-panel2 border border-line rounded-lg px-2 py-1 text-[11px] text-zinc-200 outline-none">
           <option value="0.75">0.75x</option>
           <option value="1" selected>1x</option>
@@ -582,31 +534,23 @@ tailwind.config = {
           <option value="1.5">1.5x</option>
           <option value="2">2x</option>
         </select>
-        <button onclick="closePlayer()" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white grid place-items-center text-lg leading-none">×</button>
+        <button onclick="closePlayer()" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white grid place-items-center text-lg">×</button>
       </div>
     </div>
-
-    <!-- Video Container -->
     <div class="relative bg-black flex-1 flex items-center justify-center">
-      <video id="videoPlayer" controls playsinline class="w-full max-h-[60vh] bg-black outline-none"></video>
+      <video id="videoPlayer" controls playsinline class="w-full max-h-[58vh] bg-black outline-none"></video>
     </div>
-
-    <!-- Details & Episodes Footer -->
-    <div class="p-4 md:p-6 overflow-y-auto space-y-4">
+    <div class="p-4 md:p-5 overflow-y-auto space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-4">
-        <div class="max-w-2xl">
-          <p id="playerDesc" class="text-xs md:text-sm text-zinc-300 leading-relaxed"></p>
-        </div>
+        <p id="playerDesc" class="text-xs md:text-sm text-zinc-300 leading-relaxed max-w-2xl"></p>
         <div class="flex items-center gap-2 shrink-0">
           <button id="playerListBtn" onclick="toggleCurrentPlayerMyList()" class="px-4 py-2 rounded-full bg-panel2 border border-line hover:border-gold text-xs text-gold2 font-semibold transition">+ My List</button>
           <button id="nextEpisodeBtn" onclick="playNextEpisode()" class="hidden btn-gold px-4 py-2 rounded-full text-xs">Next Episode →</button>
         </div>
       </div>
-
-      <!-- Series Episode List -->
       <div id="episodeListWrap" class="hidden pt-3 border-t border-line">
-        <h4 class="text-xs font-bold tracking-widest uppercase text-gold mb-2.5">Episodes</h4>
-        <div id="episodeList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+        <h4 class="text-xs font-bold tracking-widest uppercase text-gold mb-2">Episodes</h4>
+        <div id="episodeList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
       </div>
     </div>
   </div>
@@ -615,7 +559,6 @@ tailwind.config = {
 <!-- ==================== MEMBERSHIP & UPI CHECKOUT MODAL ==================== -->
 <div id="membershipModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md items-center justify-center p-3 md:p-6" onclick="if(event.target===this)closeMembershipModal()">
   <div class="w-full max-w-4xl bg-panel border border-gold/40 rounded-2xl overflow-hidden shadow-2xl animate-in max-h-[92vh] overflow-y-auto">
-    <!-- Modal Header -->
     <div class="flex items-center justify-between px-6 py-4 border-b border-line bg-[#0e1018]">
       <div>
         <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-gold">Membership</span>
@@ -624,68 +567,54 @@ tailwind.config = {
       <button onclick="closeMembershipModal()" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white grid place-items-center text-lg">×</button>
     </div>
 
-    <!-- STEP 1: PLANS -->
-    <div id="plansStep" class="p-6 space-y-6">
-      <!-- Monthly / Annual Toggle -->
+    <div id="plansStep" class="p-6 space-y-5">
       <div class="flex items-center justify-center gap-3">
-        <span class="text-xs text-zinc-300 font-medium">Monthly</span>
+        <span class="text-xs text-zinc-300">Monthly</span>
         <button id="billingToggle" onclick="toggleBilling()" class="w-14 h-7 rounded-full bg-zinc-800 border border-line p-1 relative transition">
           <span id="billingKnob" class="block w-5 h-5 rounded-full bg-gold transition-transform duration-200"></span>
         </button>
         <span class="text-xs text-gold2 font-semibold">Annual <span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">Save 16%</span></span>
       </div>
-
-      <!-- Tiers -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Free -->
         <div class="rounded-2xl border border-line bg-[#0b0d14] p-5 flex flex-col">
           <div class="text-xs font-bold uppercase tracking-widest text-muted">Free Tier</div>
           <div class="mt-2 font-serif text-3xl font-bold text-white">₹0<span class="text-xs font-sans font-normal text-muted">/mo</span></div>
-          <ul class="mt-4 space-y-2.5 text-xs text-zinc-300 flex-1">
+          <ul class="mt-4 space-y-2 text-xs text-zinc-300 flex-1">
             <li>• Ad-supported streaming</li>
             <li>• 720p HD playback</li>
             <li>• Selected short stories</li>
           </ul>
-          <button onclick="selectPlan('Free', 0)" class="mt-6 w-full py-2.5 rounded-full border border-line bg-panel2 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 transition">Current / Stay Free</button>
+          <button onclick="selectPlan('Free', 0)" class="mt-5 w-full py-2.5 rounded-full border border-line bg-panel2 text-xs font-semibold text-zinc-200">Stay Free</button>
         </div>
-
-        <!-- Gold -->
         <div class="rounded-2xl border-2 border-gold bg-gradient-to-b from-amber-950/30 to-[#0b0d14] p-5 flex flex-col relative">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gold text-black text-[10px] font-bold uppercase tracking-wider">Most Popular</span>
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gold text-black text-[10px] font-bold uppercase">Most Popular</span>
           <div class="text-xs font-bold uppercase tracking-widest text-gold2">Gold Member</div>
           <div id="goldPrice" class="mt-2 font-serif text-3xl font-bold text-white">₹199<span class="text-xs font-sans font-normal text-muted">/mo</span></div>
-          <ul class="mt-4 space-y-2.5 text-xs text-zinc-200 flex-1">
-            <li>• 100% Ad-free experience</li>
-            <li>• Full HD 1080p playback</li>
-            <li>• All Short Stories & Web Series</li>
+          <ul class="mt-4 space-y-2 text-xs text-zinc-200 flex-1">
+            <li>• 100% Ad-free</li>
+            <li>• Full HD 1080p</li>
+            <li>• All Series & Short Stories</li>
             <li>• Unlocks Premium episodes</li>
           </ul>
-          <button onclick="goToCheckout('Gold')" class="mt-6 w-full btn-gold py-2.5 rounded-full text-xs tracking-wide uppercase">Choose Gold</button>
+          <button onclick="goToCheckout('Gold')" class="mt-5 w-full btn-gold py-2.5 rounded-full text-xs uppercase">Choose Gold</button>
         </div>
-
-        <!-- Studio VIP -->
         <div class="rounded-2xl border border-line bg-[#0b0d14] p-5 flex flex-col">
           <div class="text-xs font-bold uppercase tracking-widest text-purple-300">Studio VIP</div>
           <div id="vipPrice" class="mt-2 font-serif text-3xl font-bold text-white">₹399<span class="text-xs font-sans font-normal text-muted">/mo</span></div>
-          <ul class="mt-4 space-y-2.5 text-xs text-zinc-300 flex-1">
+          <ul class="mt-4 space-y-2 text-xs text-zinc-300 flex-1">
             <li>• Everything in Gold</li>
-            <li>• 4K Ultra HD + Dolby feel</li>
-            <li>• Early access to Animated Films</li>
+            <li>• 4K Ultra HD</li>
+            <li>• Early access to Films</li>
             <li>• Offline downloads badge</li>
           </ul>
-          <button onclick="goToCheckout('Studio VIP')" class="mt-6 w-full py-2.5 rounded-full bg-white text-black hover:bg-gold2 text-xs font-bold tracking-wide uppercase transition">Choose Studio VIP</button>
+          <button onclick="goToCheckout('Studio VIP')" class="mt-5 w-full py-2.5 rounded-full bg-white text-black hover:bg-gold2 text-xs font-bold uppercase transition">Choose Studio VIP</button>
         </div>
       </div>
-
-      <p class="text-center text-[11px] text-zinc-500">Frontend payment simulation for demo purposes. Ready to connect to Razorpay / Stripe / PhonePe API.</p>
     </div>
 
-    <!-- STEP 2: CHECKOUT -->
     <div id="checkoutStep" class="hidden p-6 space-y-5">
       <button onclick="backToPlans()" class="text-xs text-gold2 hover:underline">← Back to Plans</button>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-        <!-- Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
         <div class="md:col-span-5 bg-[#0b0d14] border border-line rounded-xl p-5 space-y-3 h-fit">
           <div class="text-[10px] font-bold uppercase tracking-widest text-muted">Order Summary</div>
           <div class="flex justify-between items-center">
@@ -696,21 +625,15 @@ tailwind.config = {
             <span class="text-muted">Total Payable</span>
             <span id="checkoutAmount" class="font-bold text-white text-lg">₹199</span>
           </div>
-          <p class="text-[10px] text-zinc-500 leading-relaxed">Simulated checkout — no real money will be charged.</p>
         </div>
-
-        <!-- Payment Tabs -->
         <div class="md:col-span-7 bg-[#0b0d14] border border-line rounded-xl p-5 space-y-4">
           <div class="flex gap-2 border-b border-line pb-3">
             <button id="tabUpiBtn" onclick="switchPayTab('upi')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-gold text-black">UPI (GPay / PhonePe / Paytm)</button>
             <button id="tabCardBtn" onclick="switchPayTab('card')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-panel2 text-zinc-300">Card</button>
           </div>
-
-          <!-- UPI Panel -->
           <div id="upiPanel" class="space-y-4">
             <div class="flex items-center gap-4 bg-panel p-3.5 rounded-xl border border-line">
-              <!-- Mock SVG QR Code -->
-              <svg class="w-20 h-20 bg-white p-1.5 rounded-lg shrink-0" viewBox="0 0 100 100" fill="#08090e">
+              <svg class="w-20 h-20 bg-white p-1.5 rounded-lg shrink-0" viewBox="0 0 100 100" fill="#090a0f">
                 <rect x="4" y="4" width="28" height="28" rx="3"/><rect x="10" y="10" width="16" height="16" fill="#fff"/><rect x="14" y="14" width="8" height="8"/>
                 <rect x="68" y="4" width="28" height="28" rx="3"/><rect x="74" y="10" width="16" height="16" fill="#fff"/><rect x="78" y="14" width="8" height="8"/>
                 <rect x="4" y="68" width="28" height="28" rx="3"/><rect x="10" y="74" width="16" height="16" fill="#fff"/><rect x="14" y="78" width="8" height="8"/>
@@ -725,32 +648,16 @@ tailwind.config = {
                 <div class="text-[10px] text-gold2">Merchant: wonderworld@upi</div>
               </div>
             </div>
-
-            <div>
-              <label class="block text-[11px] text-zinc-300 mb-1">Or enter your UPI ID</label>
-              <input id="upiIdInput" placeholder="yourname@upi" value="viewer@okaxis" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
-            </div>
-
+            <input id="upiIdInput" placeholder="yourname@upi" value="viewer@okaxis" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
             <button onclick="simulatePayment('UPI')" id="payUpiBtn" class="btn-gold w-full py-3 rounded-full text-xs uppercase tracking-wider">Verify & Pay Now</button>
           </div>
-
-          <!-- Card Panel -->
           <div id="cardPanel" class="hidden space-y-3">
-            <div>
-              <label class="block text-[11px] text-zinc-300 mb-1">Card Number</label>
-              <input id="cardNumInput" placeholder="4532 •••• •••• 8910" maxlength="19" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
-            </div>
+            <input id="cardNumInput" placeholder="4532 •••• •••• 8910" maxlength="19" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
             <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] text-zinc-300 mb-1">Expiry (MM/YY)</label>
-                <input id="cardExpInput" placeholder="08/29" maxlength="5" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] text-zinc-300 mb-1">CVV</label>
-                <input id="cardCvvInput" type="password" placeholder="123" maxlength="4" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
-              </div>
+              <input id="cardExpInput" placeholder="08/29" maxlength="5" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
+              <input id="cardCvvInput" type="password" placeholder="CVV" maxlength="4" class="w-full bg-panel border border-line focus:border-gold rounded-lg px-3.5 py-2.5 text-xs text-white outline-none">
             </div>
-            <button onclick="simulatePayment('Card')" id="payCardBtn" class="btn-gold w-full py-3 rounded-full text-xs uppercase tracking-wider mt-2">Pay Securely</button>
+            <button onclick="simulatePayment('Card')" id="payCardBtn" class="btn-gold w-full py-3 rounded-full text-xs uppercase tracking-wider">Pay Securely</button>
           </div>
         </div>
       </div>
@@ -760,10 +667,10 @@ tailwind.config = {
 
 <!-- ==================== PROFILE MODAL ==================== -->
 <div id="profileModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this)closeProfileModal()">
-  <div class="w-full max-w-md bg-panel border border-line rounded-2xl p-6 space-y-5 animate-in">
+  <div class="w-full max-w-md bg-panel border border-line rounded-2xl p-6 space-y-4 animate-in">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div id="profileAvatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-gold2 to-amber-700 text-black font-bold text-xl grid place-items-center">G</div>
+        <div id="profileAvatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-gold2 to-amber-700 text-black font-bold text-xl grid place-items-center">F</div>
         <div>
           <div class="font-serif text-lg font-semibold text-white">Wonder Member</div>
           <div id="profilePlanBadge" class="text-xs font-semibold text-gold2">Free Tier</div>
@@ -771,144 +678,88 @@ tailwind.config = {
       </div>
       <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-white grid place-items-center">×</button>
     </div>
-
-    <div id="profileReceipt" class="bg-[#0b0d14] border border-line rounded-xl p-4 text-xs text-zinc-300 space-y-1.5">
+    <div class="bg-[#0b0d14] border border-line rounded-xl p-4 text-xs text-zinc-300 space-y-1">
       <div>Status: <span class="text-emerald-400 font-semibold">Active</span></div>
       <div id="profileReceiptDetail">Upgrade to Gold or Studio VIP to unlock all Premium animated films and series.</div>
     </div>
-
     <div class="flex flex-col gap-2">
-      <button onclick="closeProfileModal();openMembershipModal()" class="btn-gold w-full py-2.5 rounded-full text-xs uppercase tracking-wide">Manage / Upgrade Membership</button>
-      <button onclick="closeProfileModal();showAdmin()" class="w-full py-2.5 rounded-full bg-panel2 border border-line text-xs text-zinc-200 font-semibold hover:bg-zinc-800">Open Admin Uploader</button>
-      <button onclick="resetMembershipDemo()" class="w-full py-2 rounded-full text-[11px] text-zinc-500 hover:text-zinc-300">Reset Membership to Free (Demo)</button>
+      <button onclick="closeProfileModal();openMembershipModal()" class="btn-gold w-full py-2.5 rounded-full text-xs uppercase">Manage / Upgrade Membership</button>
+      <button onclick="closeProfileModal();showAdmin()" class="w-full py-2.5 rounded-full bg-panel2 border border-line text-xs text-zinc-200 font-semibold">Open Admin Uploader</button>
+      <button onclick="resetMembershipDemo()" class="w-full py-1.5 text-[11px] text-zinc-500 hover:text-zinc-300">Reset Membership to Free (Demo)</button>
     </div>
   </div>
 </div>
 
-<!-- ==================== LOCKED PREMIUM PROMPT ==================== -->
+<!-- ==================== LOCKED MODAL ==================== -->
 <div id="lockModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this)closeLockModal()">
   <div class="w-full max-w-md bg-panel border border-gold/50 rounded-2xl p-6 text-center space-y-4 animate-in">
     <div class="w-14 h-14 mx-auto rounded-full bg-gold/15 border border-gold/40 grid place-items-center text-gold2">
       <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
     </div>
     <h3 class="font-serif text-2xl font-semibold text-white">Premium Original</h3>
-    <p class="text-xs text-zinc-300 leading-relaxed">
-      <b id="lockedTitleName" class="text-gold2">This title</b> is exclusive to <b>Gold Member</b> and <b>Studio VIP</b> subscribers. Upgrade now via simulated UPI or Card checkout to watch immediately.
-    </p>
-    <div class="flex gap-2 pt-2">
-      <button onclick="closeLockModal();openMembershipModal()" class="btn-gold flex-1 py-2.5 rounded-full text-xs uppercase tracking-wide">Upgrade Now</button>
-      <button onclick="closeLockModal()" class="px-4 py-2.5 rounded-full bg-panel2 border border-line text-xs text-zinc-300">Maybe Later</button>
+    <p class="text-xs text-zinc-300 leading-relaxed"><b id="lockedTitleName" class="text-gold2">This title</b> is exclusive to <b>Gold Member</b> and <b>Studio VIP</b> subscribers.</p>
+    <div class="flex gap-2 pt-1">
+      <button onclick="closeLockModal();openMembershipModal()" class="btn-gold flex-1 py-2.5 rounded-full text-xs uppercase">Upgrade Now</button>
+      <button onclick="closeLockModal()" class="px-4 py-2.5 rounded-full bg-panel2 border border-line text-xs text-zinc-300">Later</button>
     </div>
   </div>
 </div>
 
 <script>
-/* ==================== CONSTANTS & STORAGE ==================== */
 const DEMO_VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 const DB_NAME = 'wonderWorldAnimationV4', DB_STORE = 'media';
 
 const STARTER_CONTENT = [
-  {
-    id: 'w1', title: 'Worlds Unwritten — Ep 1: The Door', format: 'landscape', category: 'Fantasy',
-    poster: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',
-    video: DEMO_VIDEO, kind: 'Series Episode', series: 'Worlds Unwritten', episode: 1,
-    duration: '14:20', description: 'A young dreamer discovers that every choice opens a different door. In Episode 1, Lyra steps beyond the lantern gate into a floating archive.',
-    published: true, featured: true, premium: false
-  },
-  {
-    id: 'w2', title: 'Worlds Unwritten — Ep 2: Echoes', format: 'landscape', category: 'Fantasy',
-    poster: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
-    video: DEMO_VIDEO, kind: 'Series Episode', series: 'Worlds Unwritten', episode: 2,
-    duration: '16:45', description: 'As the archive shifts, Lyra meets a reluctant guardian who remembers a world before the sky fractured.',
-    published: true, featured: false, premium: true
-  },
-  {
-    id: 's1', title: 'The Last Light', format: 'portrait', category: 'Fantasy',
-    poster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85',
-    video: DEMO_VIDEO, kind: 'Short Story', series: '', episode: null,
-    duration: '02:18', description: 'A lantern keeper protects the final spark of dusk in a sleeping forest.',
-    published: true, featured: false, premium: false
-  },
-  {
-    id: 's2', title: 'Little Explorers', format: 'portrait', category: 'Kids',
-    poster: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=85',
-    video: DEMO_VIDEO, kind: 'Short Story', series: '', episode: null,
-    duration: '01:42', description: 'Two curious siblings turn a rainy backyard into a jungle expedition.',
-    published: true, featured: false, premium: false
-  },
-  {
-    id: 's3', title: 'Beyond the Rain', format: 'portrait', category: 'Heartwarming',
-    poster: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85',
-    video: DEMO_VIDEO, kind: 'Short Story', series: '', episode: null,
-    duration: '03:05', description: 'A small paper boat carries a big message of hope across the valley.',
-    published: true, featured: false, premium: false
-  },
-  {
-    id: 's4', title: 'A Tiny Universe', format: 'portrait', category: 'Sci-Fi',
-    poster: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=85',
-    video: DEMO_VIDEO, kind: 'Short Story', series: '', episode: null,
-    duration: '01:55', description: 'Inside a glass marble lives an entire galaxy waiting to be heard.',
-    published: true, featured: false, premium: true
-  },
-  {
-    id: 's5', title: 'Cloud Chaser', format: 'portrait', category: 'Adventure',
-    poster: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=85',
-    video: DEMO_VIDEO, kind: 'Short Story', series: '', episode: null,
-    duration: '02:50', description: 'A wind glider races the storm to deliver a letter above the peaks.',
-    published: true, featured: false, premium: false
-  },
-  {
-    id: 'f1', title: 'The Silent Kingdom', format: 'landscape', category: 'Adventure',
-    poster: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85',
-    video: DEMO_VIDEO, kind: 'Animated Film', series: '', episode: null,
-    duration: '42:10', description: 'A kingdom hidden beyond the ancient pines awakens when a young flutist plays a forgotten melody.',
-    published: true, featured: false, premium: true
-  },
-  {
-    id: 'f2', title: 'Across the Stars', format: 'landscape', category: 'Sci-Fi',
-    poster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85',
-    video: DEMO_VIDEO, kind: 'Animated Film', series: '', episode: null,
-    duration: '51:30', description: 'Two orphaned robots chart a course through uncharted nebulae to find their creator’s home.',
-    published: true, featured: false, premium: true
-  },
-  {
-    id: 'f3', title: 'Paper Lantern Festival', format: 'landscape', category: 'Heartwarming',
-    poster: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85',
-    video: DEMO_VIDEO, kind: 'Animated Film', series: '', episode: null,
-    duration: '28:00', description: 'On the longest night of the year, a village unites to light up the sky for a lost friend.',
-    published: true, featured: false, premium: false
-  }
+  // Original Series Episodes (6 items)
+  { id:'w1', title:'Ep 1: The Door', format:'landscape', category:'Fantasy', poster:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Series Episode', series:'Worlds Unwritten', episode:1, duration:'14:20', description:'A young dreamer discovers that every choice opens a different door into a floating archive.', published:true, featured:true, premium:false },
+  { id:'w2', title:'Ep 2: Echoes', format:'landscape', category:'Fantasy', poster:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Series Episode', series:'Worlds Unwritten', episode:2, duration:'16:45', description:'As the archive shifts, Lyra meets a reluctant guardian who remembers a world before the sky fractured.', published:true, featured:false, premium:true },
+  { id:'w3', title:'Ep 3: Paper Lanterns', format:'landscape', category:'Heartwarming', poster:'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Series Episode', series:'Worlds Unwritten', episode:3, duration:'15:10', description:'A glowing festival guides lost travelers back to the bridge between memories.', published:true, featured:false, premium:false },
+  { id:'w4', title:'Ep 4: The Hollow Clock', format:'landscape', category:'Adventure', poster:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Series Episode', series:'Worlds Unwritten', episode:4, duration:'18:05', description:'Time slows to a whisper inside the mountain observatory where every second is etched in glass.', published:true, featured:false, premium:true },
+  { id:'w5', title:'Ep 5: Beneath the Tide', format:'landscape', category:'Sci-Fi', poster:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Series Episode', series:'Worlds Unwritten', episode:5, duration:'17:30', description:'Diving below the mirror sea reveals a sunken city powered by bioluminescent reeds.', published:true, featured:false, premium:true },
+  { id:'w6', title:'Ep 6: Starfall', format:'landscape', category:'Fantasy', poster:'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Series Episode', series:'Worlds Unwritten', episode:6, duration:'22:15', description:'The season finale unites every realm as the sky rains shards of forgotten stories.', published:true, featured:false, premium:true },
+
+  // Short Stories 9:16 Portrait (8 items)
+  { id:'s1', title:'The Last Light', format:'portrait', category:'Fantasy', poster:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'02:18', description:'A lantern keeper protects the final spark of dusk in a sleeping forest.', published:true, featured:false, premium:false },
+  { id:'s2', title:'Little Explorers', format:'portrait', category:'Kids', poster:'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'01:42', description:'Two curious siblings turn a rainy backyard into a jungle expedition.', published:true, featured:false, premium:false },
+  { id:'s3', title:'Beyond the Rain', format:'portrait', category:'Heartwarming', poster:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'03:05', description:'A small paper boat carries a big message of hope across the valley.', published:true, featured:false, premium:false },
+  { id:'s4', title:'A Tiny Universe', format:'portrait', category:'Sci-Fi', poster:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'01:55', description:'Inside a glass marble lives an entire galaxy waiting to be heard.', published:true, featured:false, premium:true },
+  { id:'s5', title:'Cloud Chaser', format:'portrait', category:'Adventure', poster:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'02:50', description:'A wind glider races the storm to deliver a letter above the peaks.', published:true, featured:false, premium:false },
+  { id:'s6', title:'Moonbeam Fox', format:'portrait', category:'Kids', poster:'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'02:10', description:'A shy silver fox paints glowing pawprints to guide sleepy cubs home.', published:true, featured:false, premium:false },
+  { id:'s7', title:'Ember Song', format:'portrait', category:'Fantasy', poster:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'03:20', description:'A melody hummed by the campfire awakens the tide spirits.', published:true, featured:false, premium:false },
+  { id:'s8', title:'Midnight Express', format:'portrait', category:'Adventure', poster:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=650&q=85', video:DEMO_VIDEO, kind:'Short Story', series:'', episode:null, duration:'02:45', description:'A steam train departs only at twilight bound for the cloud harbor.', published:true, featured:false, premium:true },
+
+  // Animated Films 16:9 (6 items)
+  { id:'f1', title:'The Silent Kingdom', format:'landscape', category:'Adventure', poster:'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Animated Film', series:'', episode:null, duration:'42:10', description:'A kingdom hidden beyond the ancient pines awakens when a young flutist plays a forgotten melody.', published:true, featured:false, premium:true },
+  { id:'f2', title:'Across the Stars', format:'landscape', category:'Sci-Fi', poster:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Animated Film', series:'', episode:null, duration:'51:30', description:'Two orphaned robots chart a course through uncharted nebulae to find their creator’s home.', published:true, featured:false, premium:true },
+  { id:'f3', title:'Paper Lantern Festival', format:'landscape', category:'Heartwarming', poster:'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Animated Film', series:'', episode:null, duration:'28:00', description:'On the longest night of the year, a village unites to light up the sky for a lost friend.', published:true, featured:false, premium:false },
+  { id:'f4', title:'Whispers of Dawn', format:'landscape', category:'Fantasy', poster:'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Animated Film', series:'', episode:null, duration:'38:45', description:'A young cartographer maps the shifting mists of a valley no one has ever crossed.', published:true, featured:false, premium:false },
+  { id:'f5', title:'The Clockwork Whale', format:'landscape', category:'Kids', poster:'https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Animated Film', series:'', episode:null, duration:'46:20', description:'An inventor and her curious grandson sail the clouds aboard a gentle brass leviathan.', published:true, featured:false, premium:true },
+  { id:'f6', title:'Summit of Echoes', format:'landscape', category:'Adventure', poster:'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1000&q=85', video:DEMO_VIDEO, kind:'Animated Film', series:'', episode:null, duration:'49:15', description:'Three friends climb the highest peak to return a fallen star before winter arrives.', published:true, featured:false, premium:false }
 ];
 
-/* ==================== STATE ==================== */
-let library = loadJSON('wwa_v5_library', STARTER_CONTENT);
-let myList = loadJSON('wwa_v5_mylist', ['w1', 's1']);
-let progressMap = loadJSON('wwa_v5_progress', { s1: 42, f3: 24 });
-let membership = loadJSON('wwa_v5_membership', { plan: 'Free', cycle: 'monthly', date: null, method: null });
+let library = loadJSON('wwa_v6_library', STARTER_CONTENT);
+let myList = loadJSON('wwa_v6_mylist', ['w1', 's1', 'f3']);
+let progressMap = loadJSON('wwa_v6_progress', { w1: 62, s1: 44, f3: 28, f4: 75 });
+let membership = loadJSON('wwa_v6_membership', { plan: 'Free', cycle: 'monthly', date: null, method: null });
 
 let activeCategory = 'All';
 let isAnnualBilling = false;
 let pendingPlan = 'Gold';
 let currentPlayingId = null;
 let currentLocalVideoUrl = null;
-let heroItemId = null;
+let heroItemId = 'w1';
 
 function loadJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : structuredClone(fallback);
-  } catch {
-    return structuredClone(fallback);
-  }
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : structuredClone(fallback); }
+  catch { return structuredClone(fallback); }
 }
 function saveState() {
-  localStorage.setItem('wwa_v5_library', JSON.stringify(library));
-  localStorage.setItem('wwa_v5_mylist', JSON.stringify(myList));
-  localStorage.setItem('wwa_v5_progress', JSON.stringify(progressMap));
-  localStorage.setItem('wwa_v5_membership', JSON.stringify(membership));
+  localStorage.setItem('wwa_v6_library', JSON.stringify(library));
+  localStorage.setItem('wwa_v6_mylist', JSON.stringify(myList));
+  localStorage.setItem('wwa_v6_progress', JSON.stringify(progressMap));
+  localStorage.setItem('wwa_v6_membership', JSON.stringify(membership));
 }
 
-/* ==================== INDEXEDDB ==================== */
 function openMediaDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, 1);
@@ -947,20 +798,13 @@ async function calcStorageBytes() {
   try {
     const db = await openMediaDB();
     return new Promise((resolve) => {
-      const tx = db.transaction(DB_STORE, 'readonly');
-      const store = tx.objectStore(DB_STORE);
-      const req = store.getAll();
-      req.onsuccess = () => {
-        db.close();
-        const bytes = (req.result || []).reduce((sum, b) => sum + (b?.size || 0), 0);
-        resolve(bytes);
-      };
+      const req = db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).getAll();
+      req.onsuccess = () => { db.close(); resolve((req.result || []).reduce((s, b) => s + (b?.size || 0), 0)); };
       req.onerror = () => { db.close(); resolve(0); };
     });
   } catch { return 0; }
 }
 
-/* ==================== HELPERS ==================== */
 function escapeHTML(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
@@ -973,14 +817,9 @@ function showToast(msg, type = 'gold') {
   el.className = `pointer-events-auto animate-in bg-panel/95 backdrop-blur-md border ${border} px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl`;
   el.textContent = msg;
   document.getElementById('toastContainer').appendChild(el);
-  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 3000);
-}
-function scrollCarousel(id, dir) {
-  const track = document.getElementById(id);
-  if (track) track.scrollBy({ left: dir * track.clientWidth * 0.78, behavior: 'smooth' });
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 2800);
 }
 
-/* ==================== RENDERING PUBLIC VIEW ==================== */
 function updateNavProfileUI() {
   const isPrem = hasPremiumAccess();
   document.getElementById('navPlanLabel').textContent = membership.plan;
@@ -997,62 +836,49 @@ function renderHero() {
   const feat = published.find(x => x.featured) || published[0];
   if (!feat) return;
   heroItemId = feat.id;
-  document.getElementById('heroTitle').textContent = feat.title;
+  document.getElementById('heroTitle').textContent = feat.series ? feat.series : feat.title;
   document.getElementById('heroDesc').textContent = feat.description || '';
-  document.getElementById('heroMeta').textContent = `${feat.kind} · ${feat.category} · ${feat.duration || 'HD'}`;
-  const img = document.getElementById('heroBackdrop');
+  const hero = document.getElementById('hero');
   if (String(feat.poster).startsWith('local-poster:')) {
-    getMedia(feat.poster.slice('local-poster:'.length)).then(b => { if (b) img.src = URL.createObjectURL(b); });
+    getMedia(feat.poster.slice('local-poster:'.length)).then(b => {
+      if (b) hero.style.backgroundImage = `url('${URL.createObjectURL(b)}')`;
+    });
   } else {
-    img.src = feat.poster;
+    hero.style.backgroundImage = `url('${feat.poster}')`;
   }
-  const inList = myList.includes(feat.id);
-  document.getElementById('heroListIcon').textContent = inList ? '✓' : '+';
+  document.getElementById('heroListIcon').textContent = myList.includes(feat.id) ? '✓' : '+';
 }
 
 function buildCardHTML(item, variant = 'landscape', showProgress = false) {
   const isPortrait = variant === 'portrait';
-  const widthCls = isPortrait ? 'w-[148px] sm:w-[172px] md:w-[196px]' : 'w-[250px] sm:w-[290px] md:w-[325px]';
   const aspectCls = isPortrait ? 'aspect-[9/16]' : 'aspect-[16/9]';
   const locked = item.premium && !hasPremiumAccess();
   const inList = myList.includes(item.id);
   const pct = showProgress ? (progressMap[item.id] || 0) : 0;
 
   return `
-    <article class="row-card shrink-0 ${widthCls} rounded-xl overflow-hidden bg-panel border border-line/80 cursor-pointer group" onclick="handleCardClick('${item.id}')">
+    <article class="media-card rounded-xl overflow-hidden bg-panel border border-line/80 cursor-pointer group flex flex-col" onclick="handleCardClick('${item.id}')">
       <div class="relative ${aspectCls} overflow-hidden bg-zinc-900">
         <img data-poster-id="${escapeHTML(item.id)}" src="${String(item.poster).startsWith('local-poster:') ? '' : escapeHTML(item.poster)}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
-
-        <!-- Top Badges -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
         <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1">
           <span class="px-2 py-0.5 rounded bg-black/75 backdrop-blur text-gold2 text-[9px] font-bold uppercase tracking-wider">${escapeHTML(item.category)}</span>
           ${item.premium ? (locked
-            ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-black text-[9px] font-bold inline-flex items-center gap-1">🔒 VIP</span>`
+            ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-black text-[9px] font-bold">🔒 VIP</span>`
             : `<span class="px-2 py-0.5 rounded bg-emerald-500/90 text-black text-[9px] font-bold">Unlocked</span>`) : ''}
         </div>
-
-        <!-- Duration -->
-        <span class="absolute bottom-2.5 right-2.5 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-medium text-zinc-200">${escapeHTML(item.duration || '')}</span>
-
-        <!-- Hover Overlay Quick Actions -->
-        <div class="card-overlay absolute inset-0 bg-black/45 flex items-center justify-center gap-2.5">
-          <span class="w-11 h-11 rounded-full bg-gold2 text-black grid place-items-center shadow-lg">
-            <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-medium text-zinc-200">${escapeHTML(item.duration || '')}</span>
+        <div class="card-overlay absolute inset-0 bg-black/40 flex items-center justify-center gap-2.5">
+          <span class="w-10 h-10 rounded-full bg-gold2 text-black grid place-items-center shadow-lg">
+            <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </span>
-          <button onclick="event.stopPropagation();toggleMyList('${item.id}')" title="${inList ? 'Remove from My List' : 'Add to My List'}"
+          <button onclick="event.stopPropagation();toggleMyList('${item.id}')" title="${inList ? 'Remove' : 'Add to My List'}"
             class="w-9 h-9 rounded-full bg-black/80 border border-white/30 hover:border-gold text-white text-sm font-bold grid place-items-center">
             ${inList ? '✓' : '+'}
           </button>
         </div>
-
-        ${showProgress ? `
-          <div class="absolute bottom-0 inset-x-0 h-1 bg-zinc-700/80">
-            <div class="h-full bg-gold" style="width:${pct}%"></div>
-          </div>
-        ` : ''}
+        ${showProgress ? `<div class="absolute bottom-0 inset-x-0 h-1 bg-zinc-700/80"><div class="h-full bg-gold" style="width:${pct}%"></div></div>` : ''}
       </div>
-
       <div class="p-3">
         <h3 class="text-xs md:text-[13px] font-semibold text-white truncate">${escapeHTML(item.title)}</h3>
         <p class="text-[10px] text-muted truncate mt-0.5">${escapeHTML(item.kind)}${item.series ? ' · ' + escapeHTML(item.series) : ''}</p>
@@ -1062,13 +888,11 @@ function buildCardHTML(item, variant = 'landscape', showProgress = false) {
 }
 
 async function hydrateLocalPosters(container) {
-  const imgs = container.querySelectorAll('img[data-poster-id]');
-  for (const img of imgs) {
-    const id = img.getAttribute('data-poster-id');
-    const item = library.find(x => x.id === id);
+  for (const img of container.querySelectorAll('img[data-poster-id]')) {
+    const item = library.find(x => x.id === img.getAttribute('data-poster-id'));
     if (item && String(item.poster).startsWith('local-poster:')) {
-      const blob = await getMedia(item.poster.slice('local-poster:'.length));
-      if (blob) img.src = URL.createObjectURL(blob);
+      const b = await getMedia(item.poster.slice('local-poster:'.length));
+      if (b) img.src = URL.createObjectURL(b);
     }
   }
 }
@@ -1079,117 +903,88 @@ function renderPublic() {
 
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
   let published = library.filter(x => x.published);
+  if (activeCategory !== 'All') published = published.filter(x => x.category === activeCategory);
 
-  if (activeCategory !== 'All') {
-    published = published.filter(x => x.category === activeCategory);
-  }
-
-  // Search view
   const searchSec = document.getElementById('searchSection');
   const searchStatus = document.getElementById('searchStatus');
   if (q) {
-    const matches = published.filter(x =>
-      (x.title + ' ' + x.description + ' ' + x.category + ' ' + x.kind + ' ' + (x.series || '')).toLowerCase().includes(q)
-    );
+    const matches = published.filter(x => (x.title + ' ' + x.description + ' ' + x.category + ' ' + x.kind + ' ' + (x.series || '')).toLowerCase().includes(q));
     searchSec.classList.remove('hidden');
     searchStatus.classList.remove('hidden');
     searchStatus.textContent = `${matches.length} result(s) for "${q}"`;
     const grid = document.getElementById('searchGrid');
-    grid.innerHTML = matches.length ? matches.map(i => buildCardHTML(i, i.format)).join('') : '<div class="text-xs text-muted col-span-full py-8">No matching animations found.</div>';
+    grid.innerHTML = matches.length ? matches.map(i => buildCardHTML(i, i.format)).join('') : '<div class="text-xs text-muted py-6 col-span-full">No matching animations found.</div>';
     hydrateLocalPosters(grid);
   } else {
     searchSec.classList.add('hidden');
     searchStatus.classList.add('hidden');
   }
 
-  // Continue Watching
-  const contItems = library.filter(x => x.published && progressMap[x.id] > 0);
+  // Continue Watching (4 items)
+  const contItems = library.filter(x => x.published && progressMap[x.id] > 0).slice(0, 4);
   const contRow = document.getElementById('continueRow');
   if (contItems.length && !q) {
     contRow.classList.remove('hidden');
-    const track = document.getElementById('continueTrack');
-    track.innerHTML = contItems.map(i => buildCardHTML(i, 'landscape', true)).join('');
-    hydrateLocalPosters(track);
-  } else {
-    contRow.classList.add('hidden');
-  }
+    const g = document.getElementById('continueGrid');
+    g.innerHTML = contItems.map(i => buildCardHTML(i, 'landscape', true)).join('');
+    hydrateLocalPosters(g);
+  } else contRow.classList.add('hidden');
 
-  // Trending
-  const trendingTrack = document.getElementById('trendingTrack');
-  trendingTrack.innerHTML = published.slice(0, 8).map(i => buildCardHTML(i, 'landscape')).join('');
-  hydrateLocalPosters(trendingTrack);
-
-  // Short Stories (9:16 Portrait)
-  const shorts = published.filter(x => x.format === 'portrait' || x.kind === 'Short Story');
-  const shortsTrack = document.getElementById('shortsTrack');
-  shortsTrack.innerHTML = shorts.length ? shorts.map(i => buildCardHTML(i, 'portrait')).join('') : '<div class="text-xs text-muted py-6">No short stories in this category.</div>';
-  hydrateLocalPosters(shortsTrack);
-
-  // Series Episodes
+  // Series Grid
   const series = published.filter(x => x.kind === 'Series Episode' || !!x.series);
-  const seriesTrack = document.getElementById('seriesTrack');
-  seriesTrack.innerHTML = series.length ? series.map(i => buildCardHTML(i, 'landscape')).join('') : '<div class="text-xs text-muted py-6">No series episodes in this category.</div>';
-  hydrateLocalPosters(seriesTrack);
+  const sg = document.getElementById('seriesGrid');
+  sg.innerHTML = series.length ? series.map(i => buildCardHTML(i, 'landscape')).join('') : '<div class="text-xs text-muted py-4 col-span-full">No episodes in this category.</div>';
+  hydrateLocalPosters(sg);
 
-  // Animated Films (16:9)
+  // Short Stories Grid (9:16)
+  const shorts = published.filter(x => x.format === 'portrait' || x.kind === 'Short Story');
+  const shg = document.getElementById('shortsGrid');
+  shg.innerHTML = shorts.length ? shorts.map(i => buildCardHTML(i, 'portrait')).join('') : '<div class="text-xs text-muted py-4 col-span-full">No short stories in this category.</div>';
+  hydrateLocalPosters(shg);
+
+  // Animated Films Grid
   const films = published.filter(x => x.kind === 'Animated Film');
-  const filmsTrack = document.getElementById('filmsTrack');
-  filmsTrack.innerHTML = films.length ? films.map(i => buildCardHTML(i, 'landscape')).join('') : '<div class="text-xs text-muted py-6">No animated films in this category.</div>';
-  hydrateLocalPosters(filmsTrack);
+  const fg = document.getElementById('filmsGrid');
+  fg.innerHTML = films.length ? films.map(i => buildCardHTML(i, 'landscape')).join('') : '<div class="text-xs text-muted py-4 col-span-full">No films in this category.</div>';
+  hydrateLocalPosters(fg);
 
-  // My List
+  // My List Grid
   const saved = library.filter(x => x.published && myList.includes(x.id));
-  const myListRow = document.getElementById('myListRow');
+  const mlr = document.getElementById('myListRow');
   if (saved.length && !q) {
-    myListRow.classList.remove('hidden');
-    const track = document.getElementById('myListTrack');
-    track.innerHTML = saved.map(i => buildCardHTML(i, i.format)).join('');
-    hydrateLocalPosters(track);
-  } else {
-    myListRow.classList.add('hidden');
-  }
+    mlr.classList.remove('hidden');
+    const mlg = document.getElementById('myListGrid');
+    mlg.innerHTML = saved.map(i => buildCardHTML(i, 'landscape')).join('');
+    hydrateLocalPosters(mlg);
+  } else mlr.classList.add('hidden');
 }
 
-/* ==================== INTERACTIONS ==================== */
 document.getElementById('searchInput').addEventListener('input', renderPublic);
 document.querySelectorAll('.cat-chip').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.cat-chip').forEach(b => {
-      b.className = 'cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition';
+      b.className = 'cat-chip bg-panel hover:bg-panel2 text-zinc-300 border border-line px-4 py-1.5 rounded-full text-xs font-medium transition shrink-0';
     });
-    btn.className = 'cat-chip active bg-gold text-black border border-gold px-4 py-1.5 rounded-full text-xs font-bold transition';
+    btn.className = 'cat-chip bg-gold text-black border border-gold px-4 py-1.5 rounded-full text-xs font-bold transition shrink-0';
     activeCategory = btn.dataset.cat;
     renderPublic();
   });
 });
-
 window.addEventListener('scroll', () => {
   document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 30);
 });
 
 function toggleMyList(id) {
-  if (myList.includes(id)) {
-    myList = myList.filter(x => x !== id);
-    showToast('Removed from My List');
-  } else {
-    myList.unshift(id);
-    showToast('Added to My List');
-  }
-  saveState();
-  renderPublic();
-  if (currentPlayingId === id) {
-    document.getElementById('playerListBtn').textContent = myList.includes(id) ? '✓ In My List' : '+ My List';
-  }
+  if (myList.includes(id)) { myList = myList.filter(x => x !== id); showToast('Removed from My List'); }
+  else { myList.unshift(id); showToast('Added to My List'); }
+  saveState(); renderPublic();
+  if (currentPlayingId === id) document.getElementById('playerListBtn').textContent = myList.includes(id) ? '✓ In My List' : '+ My List';
 }
-function toggleHeroMyList() {
-  if (heroItemId) toggleMyList(heroItemId);
-}
-function playFeaturedHero() {
-  if (heroItemId) handleCardClick(heroItemId);
-}
-function openHeroDetails() {
-  if (heroItemId) handleCardClick(heroItemId);
-}
+function toggleHeroMyList() { if (heroItemId) toggleMyList(heroItemId); }
+function playFeaturedHero() { if (heroItemId) handleCardClick(heroItemId); }
+function openHeroDetails() { if (heroItemId) handleCardClick(heroItemId); }
+function toggleCurrentPlayerMyList() { if (currentPlayingId) toggleMyList(currentPlayingId); }
+
 function handleCardClick(id) {
   const item = library.find(x => x.id === id);
   if (!item) return;
@@ -1202,7 +997,6 @@ function handleCardClick(id) {
   openPlayer(item);
 }
 
-/* ==================== VIDEO PLAYER ==================== */
 async function openPlayer(item) {
   currentPlayingId = item.id;
   document.getElementById('playerTitle').textContent = item.title;
@@ -1210,15 +1004,11 @@ async function openPlayer(item) {
   document.getElementById('playerDesc').textContent = item.description || '';
   document.getElementById('playerListBtn').textContent = myList.includes(item.id) ? '✓ In My List' : '+ My List';
 
-  // Resolve video source
   let src = item.video;
   if (currentLocalVideoUrl) { URL.revokeObjectURL(currentLocalVideoUrl); currentLocalVideoUrl = null; }
   if (String(src).startsWith('local-video:')) {
     const blob = await getMedia(src.slice('local-video:'.length));
-    if (!blob) {
-      showToast('Local video not found in this browser. Add a cloud URL or re-upload.', 'error');
-      return;
-    }
+    if (!blob) { showToast('Local video not found in this browser.', 'error'); return; }
     currentLocalVideoUrl = URL.createObjectURL(blob);
     src = currentLocalVideoUrl;
   }
@@ -1227,13 +1017,10 @@ async function openPlayer(item) {
   v.src = src;
   v.playbackRate = parseFloat(document.getElementById('playerSpeed').value || '1');
 
-  // Series episodes list
   const epWrap = document.getElementById('episodeListWrap');
   const nextBtn = document.getElementById('nextEpisodeBtn');
   if (item.series) {
-    const eps = library
-      .filter(x => x.published && x.series === item.series)
-      .sort((a, b) => (a.episode || 0) - (b.episode || 0));
+    const eps = library.filter(x => x.published && x.series === item.series).sort((a, b) => (a.episode || 0) - (b.episode || 0));
     if (eps.length > 1) {
       epWrap.classList.remove('hidden');
       document.getElementById('episodeList').innerHTML = eps.map(ep => `
@@ -1243,27 +1030,12 @@ async function openPlayer(item) {
         </button>
       `).join('');
       const idx = eps.findIndex(e => e.id === item.id);
-      if (idx >= 0 && idx < eps.length - 1) {
-        nextBtn.classList.remove('hidden');
-        nextBtn.dataset.nextId = eps[idx + 1].id;
-      } else {
-        nextBtn.classList.add('hidden');
-      }
-    } else {
-      epWrap.classList.add('hidden');
-      nextBtn.classList.add('hidden');
-    }
-  } else {
-    epWrap.classList.add('hidden');
-    nextBtn.classList.add('hidden');
-  }
+      if (idx >= 0 && idx < eps.length - 1) { nextBtn.classList.remove('hidden'); nextBtn.dataset.nextId = eps[idx + 1].id; }
+      else nextBtn.classList.add('hidden');
+    } else { epWrap.classList.add('hidden'); nextBtn.classList.add('hidden'); }
+  } else { epWrap.classList.add('hidden'); nextBtn.classList.add('hidden'); }
 
-  // Record minimal watch progress
-  if (!progressMap[item.id]) {
-    progressMap[item.id] = 15;
-    saveState();
-  }
-
+  if (!progressMap[item.id]) { progressMap[item.id] = 15; saveState(); }
   document.getElementById('playerModal').classList.remove('hidden');
   document.getElementById('playerModal').classList.add('flex');
   document.body.style.overflow = 'hidden';
@@ -1272,19 +1044,11 @@ async function openPlayer(item) {
 
 document.getElementById('videoPlayer').addEventListener('timeupdate', function() {
   if (!currentPlayingId || !this.duration) return;
-  const pct = Math.min(98, Math.max(5, Math.round((this.currentTime / this.duration) * 100)));
-  progressMap[currentPlayingId] = pct;
-  localStorage.setItem('wwa_v5_progress', JSON.stringify(progressMap));
+  progressMap[currentPlayingId] = Math.min(98, Math.max(5, Math.round((this.currentTime / this.duration) * 100)));
+  localStorage.setItem('wwa_v6_progress', JSON.stringify(progressMap));
 });
-
-function setPlaybackSpeed(rate) {
-  document.getElementById('videoPlayer').playbackRate = parseFloat(rate);
-  showToast(`Playback speed: ${rate}x`);
-}
-function playNextEpisode() {
-  const nextId = document.getElementById('nextEpisodeBtn').dataset.nextId;
-  if (nextId) handleCardClick(nextId);
-}
+function setPlaybackSpeed(rate) { document.getElementById('videoPlayer').playbackRate = parseFloat(rate); showToast(`Playback speed: ${rate}x`); }
+function playNextEpisode() { const nextId = document.getElementById('nextEpisodeBtn').dataset.nextId; if (nextId) handleCardClick(nextId); }
 function closePlayer() {
   const v = document.getElementById('videoPlayer');
   v.pause(); v.removeAttribute('src'); v.load();
@@ -1294,69 +1058,31 @@ function closePlayer() {
   document.body.style.overflow = '';
   renderPublic();
 }
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closePlayer(); closeMembershipModal(); closeProfileModal(); closeLockModal(); }
-});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePlayer(); closeMembershipModal(); closeProfileModal(); closeLockModal(); } });
 
-/* ==================== MEMBERSHIP & CHECKOUT ==================== */
-function openMembershipModal() {
-  document.getElementById('plansStep').classList.remove('hidden');
-  document.getElementById('checkoutStep').classList.add('hidden');
-  document.getElementById('membershipModal').classList.remove('hidden');
-  document.getElementById('membershipModal').classList.add('flex');
-}
-function closeMembershipModal() {
-  document.getElementById('membershipModal').classList.add('hidden');
-  document.getElementById('membershipModal').classList.remove('flex');
-}
-function openProfileModal() {
-  updateNavProfileUI();
-  document.getElementById('profileModal').classList.remove('hidden');
-  document.getElementById('profileModal').classList.add('flex');
-}
-function closeProfileModal() {
-  document.getElementById('profileModal').classList.add('hidden');
-  document.getElementById('profileModal').classList.remove('flex');
-}
-function closeLockModal() {
-  document.getElementById('lockModal').classList.add('hidden');
-  document.getElementById('lockModal').classList.remove('flex');
-}
+function openMembershipModal() { document.getElementById('plansStep').classList.remove('hidden'); document.getElementById('checkoutStep').classList.add('hidden'); document.getElementById('membershipModal').classList.remove('hidden'); document.getElementById('membershipModal').classList.add('flex'); }
+function closeMembershipModal() { document.getElementById('membershipModal').classList.add('hidden'); document.getElementById('membershipModal').classList.remove('flex'); }
+function openProfileModal() { updateNavProfileUI(); document.getElementById('profileModal').classList.remove('hidden'); document.getElementById('profileModal').classList.add('flex'); }
+function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); document.getElementById('profileModal').classList.remove('flex'); }
+function closeLockModal() { document.getElementById('lockModal').classList.add('hidden'); document.getElementById('lockModal').classList.remove('flex'); }
 
 function toggleBilling() {
   isAnnualBilling = !isAnnualBilling;
   document.getElementById('billingKnob').style.transform = isAnnualBilling ? 'translateX(28px)' : 'translateX(0)';
-  document.getElementById('goldPrice').innerHTML = isAnnualBilling
-    ? '₹1,999<span class="text-xs font-sans font-normal text-muted">/yr</span>'
-    : '₹199<span class="text-xs font-sans font-normal text-muted">/mo</span>';
-  document.getElementById('vipPrice').innerHTML = isAnnualBilling
-    ? '₹3,999<span class="text-xs font-sans font-normal text-muted">/yr</span>'
-    : '₹399<span class="text-xs font-sans font-normal text-muted">/mo</span>';
+  document.getElementById('goldPrice').innerHTML = isAnnualBilling ? '₹1,999<span class="text-xs font-sans font-normal text-muted">/yr</span>' : '₹199<span class="text-xs font-sans font-normal text-muted">/mo</span>';
+  document.getElementById('vipPrice').innerHTML = isAnnualBilling ? '₹3,999<span class="text-xs font-sans font-normal text-muted">/yr</span>' : '₹399<span class="text-xs font-sans font-normal text-muted">/mo</span>';
 }
-
-function selectPlan(plan, price) {
-  membership = { plan, cycle: isAnnualBilling ? 'annual' : 'monthly', date: new Date().toLocaleDateString(), method: 'Free' };
-  saveState();
-  renderPublic();
-  closeMembershipModal();
-  showToast(`Switched to ${plan} tier.`);
-}
-
+function selectPlan(plan) { membership = { plan, cycle: isAnnualBilling ? 'annual' : 'monthly', date: new Date().toLocaleDateString(), method: 'Free' }; saveState(); renderPublic(); closeMembershipModal(); showToast(`Switched to ${plan} tier.`); }
 function goToCheckout(plan) {
   pendingPlan = plan;
-  const amt = plan === 'Gold'
-    ? (isAnnualBilling ? '₹1,999' : '₹199')
-    : (isAnnualBilling ? '₹3,999' : '₹399');
+  const amt = plan === 'Gold' ? (isAnnualBilling ? '₹1,999' : '₹199') : (isAnnualBilling ? '₹3,999' : '₹399');
   document.getElementById('checkoutPlanName').textContent = plan === 'Gold' ? 'Gold Member' : 'Studio VIP';
   document.getElementById('checkoutCycleBadge').textContent = isAnnualBilling ? 'Annual' : 'Monthly';
   document.getElementById('checkoutAmount').textContent = amt;
   document.getElementById('plansStep').classList.add('hidden');
   document.getElementById('checkoutStep').classList.remove('hidden');
 }
-function backToPlans() {
-  document.getElementById('checkoutStep').classList.add('hidden');
-  document.getElementById('plansStep').classList.remove('hidden');
-}
+function backToPlans() { document.getElementById('checkoutStep').classList.add('hidden'); document.getElementById('plansStep').classList.remove('hidden'); }
 function switchPayTab(tab) {
   const isUpi = tab === 'upi';
   document.getElementById('upiPanel').classList.toggle('hidden', !isUpi);
@@ -1364,67 +1090,28 @@ function switchPayTab(tab) {
   document.getElementById('tabUpiBtn').className = isUpi ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-gold text-black' : 'px-4 py-1.5 rounded-full text-xs font-semibold bg-panel2 text-zinc-300';
   document.getElementById('tabCardBtn').className = !isUpi ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-gold text-black' : 'px-4 py-1.5 rounded-full text-xs font-semibold bg-panel2 text-zinc-300';
 }
-
 function simulatePayment(method) {
   const btn = method === 'UPI' ? document.getElementById('payUpiBtn') : document.getElementById('payCardBtn');
-  if (method === 'UPI' && !document.getElementById('upiIdInput').value.includes('@')) {
-    showToast('Please enter a valid UPI ID (e.g. name@upi)', 'error');
-    return;
-  }
-  const orig = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = 'Verifying payment…';
+  if (method === 'UPI' && !document.getElementById('upiIdInput').value.includes('@')) { showToast('Enter a valid UPI ID', 'error'); return; }
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Verifying…';
   setTimeout(() => {
-    membership = {
-      plan: pendingPlan,
-      cycle: isAnnualBilling ? 'annual' : 'monthly',
-      date: new Date().toLocaleDateString(),
-      method
-    };
-    saveState();
-    btn.disabled = false;
-    btn.textContent = orig;
-    closeMembershipModal();
-    renderPublic();
+    membership = { plan: pendingPlan, cycle: isAnnualBilling ? 'annual' : 'monthly', date: new Date().toLocaleDateString(), method };
+    saveState(); btn.disabled = false; btn.textContent = orig; closeMembershipModal(); renderPublic();
     showToast(`Welcome to ${pendingPlan}! All Premium content unlocked.`);
-  }, 1200);
+  }, 1100);
 }
+function resetMembershipDemo() { membership = { plan: 'Free', cycle: 'monthly', date: null, method: null }; saveState(); renderPublic(); closeProfileModal(); showToast('Reset to Free tier.'); }
 
-function resetMembershipDemo() {
-  membership = { plan: 'Free', cycle: 'monthly', date: null, method: null };
-  saveState();
-  renderPublic();
-  closeProfileModal();
-  showToast('Membership reset to Free tier.');
-}
+function showAdmin() { document.getElementById('publicView').classList.add('hidden'); document.getElementById('adminView').classList.remove('hidden'); window.scrollTo(0, 0); renderAdmin(); }
+function showPublic() { document.getElementById('adminView').classList.add('hidden'); document.getElementById('publicView').classList.remove('hidden'); window.scrollTo(0, 0); renderPublic(); }
 
-/* ==================== ADMIN CMS ==================== */
-function showAdmin() {
-  document.getElementById('publicView').classList.add('hidden');
-  document.getElementById('adminView').classList.remove('hidden');
-  window.scrollTo(0, 0);
-  renderAdmin();
-}
-function showPublic() {
-  document.getElementById('adminView').classList.add('hidden');
-  document.getElementById('publicView').classList.remove('hidden');
-  window.scrollTo(0, 0);
-  renderPublic();
-}
-
-// Drag and Drop wiring
 function setupDropzone(zoneId, inputId, onFile) {
-  const zone = document.getElementById(zoneId);
-  const input = document.getElementById(inputId);
+  const zone = document.getElementById(zoneId), input = document.getElementById(inputId);
   ['dragenter','dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('dragover'); }));
   ['dragleave','drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('dragover'); }));
-  zone.addEventListener('drop', e => {
-    const f = e.dataTransfer.files?.[0];
-    if (f) { const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; onFile(f); }
-  });
+  zone.addEventListener('drop', e => { const f = e.dataTransfer.files?.[0]; if (f) { const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; onFile(f); } });
   input.addEventListener('change', () => { if (input.files?.[0]) onFile(input.files[0]); });
 }
-
 setupDropzone('posterDropzone', 'fPosterFile', f => {
   document.getElementById('posterDropText').textContent = `${f.name} (${(f.size/1024).toFixed(0)} KB)`;
   document.getElementById('posterPreviewImg').src = URL.createObjectURL(f);
@@ -1442,8 +1129,8 @@ function resetAdminForm() {
   document.getElementById('formHeading').textContent = 'Upload New Content';
   document.getElementById('saveBtn').textContent = 'Save Animation';
   document.getElementById('posterPreviewWrap').classList.add('hidden');
-  document.getElementById('posterDropText').innerHTML = 'Drag & drop poster here or <span class="text-gold2 underline">browse</span>';
-  document.getElementById('videoDropText').innerHTML = 'Drag & drop video here or <span class="text-gold2 underline">browse</span>';
+  document.getElementById('posterDropText').innerHTML = 'Drag & drop poster or <span class="text-gold2 underline">browse</span>';
+  document.getElementById('videoDropText').innerHTML = 'Drag & drop video or <span class="text-gold2 underline">browse</span>';
 }
 
 document.getElementById('contentForm').addEventListener('submit', async e => {
@@ -1454,101 +1141,55 @@ document.getElementById('contentForm').addEventListener('submit', async e => {
   const posterFile = document.getElementById('fPosterFile').files[0];
   let video = document.getElementById('fVideoUrl').value.trim();
   let poster = document.getElementById('fPosterUrl').value.trim();
+  if (!videoFile && !video && !id) { showToast('Add a video file or URL.', 'error'); return; }
+  if (!posterFile && !poster && !id) { showToast('Add a poster image or URL.', 'error'); return; }
 
-  if (!videoFile && !video && !id) { showToast('Please drop a video file or paste a video URL.', 'error'); return; }
-  if (!posterFile && !poster && !id) { showToast('Please drop a poster image or paste a poster URL.', 'error'); return; }
-
-  // Simulated animated upload bar
-  const progWrap = document.getElementById('uploadProgressWrap');
-  const progBar = document.getElementById('uploadProgressBar');
-  const progPct = document.getElementById('uploadProgressPct');
+  const progWrap = document.getElementById('uploadProgressWrap'), progBar = document.getElementById('uploadProgressBar'), progPct = document.getElementById('uploadProgressPct');
   progWrap.classList.remove('hidden');
-  for (let p = 15; p <= 100; p += 25) {
-    progBar.style.width = p + '%';
-    progPct.textContent = p + '%';
-    await new Promise(r => setTimeout(r, 90));
-  }
+  for (let p = 20; p <= 100; p += 20) { progBar.style.width = p + '%'; progPct.textContent = p + '%'; await new Promise(r => setTimeout(r, 70)); }
 
   try {
-    if (videoFile) {
-      await saveMedia('video:' + newId, videoFile);
-      video = 'local-video:video:' + newId;
-    } else if (!video && id) {
-      video = library.find(x => x.id === id)?.video || '';
-    }
-    if (posterFile) {
-      await saveMedia('poster:' + newId, posterFile);
-      poster = 'local-poster:poster:' + newId;
-    } else if (!poster && id) {
-      poster = library.find(x => x.id === id)?.poster || '';
-    }
+    if (videoFile) { await saveMedia('video:' + newId, videoFile); video = 'local-video:video:' + newId; }
+    else if (!video && id) video = library.find(x => x.id === id)?.video || '';
+    if (posterFile) { await saveMedia('poster:' + newId, posterFile); poster = 'local-poster:poster:' + newId; }
+    else if (!poster && id) poster = library.find(x => x.id === id)?.poster || '';
 
     const obj = {
-      id: newId,
-      title: document.getElementById('fTitle').value.trim(),
-      kind: document.getElementById('fKind').value,
-      format: document.getElementById('fFormat').value,
-      category: document.getElementById('fCategory').value,
-      duration: document.getElementById('fDuration').value.trim() || '03:00',
-      series: document.getElementById('fSeries').value.trim(),
+      id: newId, title: document.getElementById('fTitle').value.trim(), kind: document.getElementById('fKind').value,
+      format: document.getElementById('fFormat').value, category: document.getElementById('fCategory').value,
+      duration: document.getElementById('fDuration').value.trim() || '03:00', series: document.getElementById('fSeries').value.trim(),
       episode: document.getElementById('fEpisode').value ? Number(document.getElementById('fEpisode').value) : null,
-      description: document.getElementById('fDesc').value.trim(),
-      poster, video,
-      published: document.getElementById('fPublished').checked,
-      featured: document.getElementById('fFeatured').checked,
-      premium: document.getElementById('fPremium').checked
+      description: document.getElementById('fDesc').value.trim(), poster, video,
+      published: document.getElementById('fPublished').checked, featured: document.getElementById('fFeatured').checked, premium: document.getElementById('fPremium').checked
     };
-
     if (obj.featured) library.forEach(x => x.featured = false);
-    if (id) {
-      const idx = library.findIndex(x => x.id === id);
-      if (idx >= 0) library[idx] = obj;
-    } else {
-      library.unshift(obj);
-    }
-
-    saveState();
-    resetAdminForm();
-    renderAdmin();
-    showToast(id ? 'Animation updated!' : 'New animation uploaded to library!');
-  } catch (err) {
-    showToast('Storage error. Try a smaller file or cloud URL.', 'error');
-  } finally {
-    setTimeout(() => { progWrap.classList.add('hidden'); progBar.style.width = '0%'; }, 350);
-  }
+    if (id) { const idx = library.findIndex(x => x.id === id); if (idx >= 0) library[idx] = obj; } else library.unshift(obj);
+    saveState(); resetAdminForm(); renderAdmin(); showToast(id ? 'Updated!' : 'Uploaded to library!');
+  } catch { showToast('Storage error. Try a smaller file.', 'error'); }
+  finally { setTimeout(() => { progWrap.classList.add('hidden'); progBar.style.width = '0%'; }, 300); }
 });
 
 async function renderAdmin() {
   const pub = library.filter(x => x.published).length;
-  const prem = library.filter(x => x.premium).length;
   document.getElementById('statTotal').textContent = library.length;
   document.getElementById('statPub').textContent = pub;
   document.getElementById('statDraft').textContent = library.length - pub;
-  document.getElementById('statPrem').textContent = prem;
+  document.getElementById('statPrem').textContent = library.filter(x => x.premium).length;
   document.getElementById('libraryCountLabel').textContent = `${library.length} items`;
-
-  const bytes = await calcStorageBytes();
-  document.getElementById('statStorage').textContent = (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  document.getElementById('statStorage').textContent = ((await calcStorageBytes()) / 1024 / 1024).toFixed(1) + ' MB';
 
   const grid = document.getElementById('adminLibraryGrid');
   grid.innerHTML = library.map(x => `
     <div class="bg-[#0b0d14] border border-line rounded-xl p-3 flex gap-3 items-start">
-      <img data-admin-poster="${escapeHTML(x.id)}" src="${String(x.poster).startsWith('local-poster:') ? '' : escapeHTML(x.poster)}" class="w-20 h-20 object-cover rounded-lg border border-line shrink-0 bg-zinc-900">
-      <div class="min-w-0 flex-1 space-y-1.5">
-        <div class="flex items-start justify-between gap-2">
-          <h3 class="text-xs font-semibold text-white truncate">${escapeHTML(x.title)}</h3>
-          ${x.featured ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-gold/20 text-gold2 shrink-0">Hero</span>' : ''}
-        </div>
+      <img data-admin-poster="${escapeHTML(x.id)}" src="${String(x.poster).startsWith('local-poster:') ? '' : escapeHTML(x.poster)}" class="w-16 h-16 object-cover rounded-lg border border-line shrink-0 bg-zinc-900">
+      <div class="min-w-0 flex-1 space-y-1">
+        <h3 class="text-xs font-semibold text-white truncate">${escapeHTML(x.title)}</h3>
         <p class="text-[10px] text-muted">${escapeHTML(x.kind)} · ${x.format === 'portrait' ? '9:16' : '16:9'} · ${escapeHTML(x.category)}</p>
-        <div class="flex items-center gap-2 text-[10px]">
-          <span class="${x.published ? 'text-emerald-400' : 'text-amber-300'}">● ${x.published ? 'Published' : 'Draft'}</span>
-          <span class="${x.premium ? 'text-purple-300' : 'text-zinc-500'}">${x.premium ? '🔒 Premium' : 'Free'}</span>
-        </div>
         <div class="flex flex-wrap gap-1.5 pt-1">
-          <button onclick="editItem('${x.id}')" class="px-2.5 py-1 rounded bg-panel2 border border-line hover:border-gold text-[10px] text-zinc-200">Edit</button>
-          <button onclick="togglePublish('${x.id}')" class="px-2.5 py-1 rounded bg-panel2 border border-line text-[10px] text-zinc-200">${x.published ? 'Unpublish' : 'Publish'}</button>
-          <button onclick="togglePremium('${x.id}')" class="px-2.5 py-1 rounded bg-panel2 border border-line text-[10px] text-gold2">${x.premium ? 'Make Free' : 'Make VIP'}</button>
-          <button onclick="deleteItem('${x.id}')" class="px-2.5 py-1 rounded bg-panel2 border border-line text-[10px] text-red-300 hover:bg-red-950/50">Delete</button>
+          <button onclick="editItem('${x.id}')" class="px-2 py-0.5 rounded bg-panel2 border border-line text-[10px] text-zinc-200">Edit</button>
+          <button onclick="togglePublish('${x.id}')" class="px-2 py-0.5 rounded bg-panel2 border border-line text-[10px] text-zinc-200">${x.published ? 'Unpublish' : 'Publish'}</button>
+          <button onclick="togglePremium('${x.id}')" class="px-2 py-0.5 rounded bg-panel2 border border-line text-[10px] text-gold2">${x.premium ? 'Make Free' : 'Make VIP'}</button>
+          <button onclick="deleteItem('${x.id}')" class="px-2 py-0.5 rounded bg-panel2 border border-line text-[10px] text-red-300">Delete</button>
         </div>
       </div>
     </div>
@@ -1564,8 +1205,7 @@ async function renderAdmin() {
 }
 
 function editItem(id) {
-  const x = library.find(i => i.id === id);
-  if (!x) return;
+  const x = library.find(i => i.id === id); if (!x) return;
   document.getElementById('editId').value = x.id;
   document.getElementById('fTitle').value = x.title;
   document.getElementById('fKind').value = x.kind;
@@ -1584,57 +1224,29 @@ function editItem(id) {
   document.getElementById('saveBtn').textContent = 'Update Animation';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
-function togglePublish(id) {
-  const x = library.find(i => i.id === id);
-  if (x) { x.published = !x.published; saveState(); renderAdmin(); showToast(x.published ? 'Published!' : 'Moved to drafts'); }
-}
-function togglePremium(id) {
-  const x = library.find(i => i.id === id);
-  if (x) { x.premium = !x.premium; saveState(); renderAdmin(); showToast(x.premium ? 'Locked as Premium' : 'Set to Free'); }
-}
+function togglePublish(id) { const x = library.find(i => i.id === id); if (x) { x.published = !x.published; saveState(); renderAdmin(); } }
+function togglePremium(id) { const x = library.find(i => i.id === id); if (x) { x.premium = !x.premium; saveState(); renderAdmin(); } }
 async function deleteItem(id) {
   const x = library.find(i => i.id === id);
   if (x) {
     if (String(x.video).startsWith('local-video:')) await deleteMedia(x.video.slice('local-video:'.length));
     if (String(x.poster).startsWith('local-poster:')) await deleteMedia(x.poster.slice('local-poster:'.length));
   }
-  library = library.filter(i => i.id !== id);
-  saveState();
-  renderAdmin();
-  showToast('Item deleted');
+  library = library.filter(i => i.id !== id); saveState(); renderAdmin(); showToast('Item deleted');
 }
-
 function exportData() {
-  const blob = new Blob([JSON.stringify(library, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'wonder-world-animation-backup.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast('Backup JSON exported!');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(library, null, 2)], { type: 'application/json' }));
+  a.download = 'wonder-world-animation-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  showToast('Backup exported!');
 }
 function importData(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const r = new FileReader();
-  r.onload = () => {
-    try {
-      const data = JSON.parse(r.result);
-      if (!Array.isArray(data)) throw Error();
-      library = data;
-      saveState();
-      renderAdmin();
-      showToast('Backup imported successfully!');
-    } catch {
-      showToast('Invalid JSON backup file.', 'error');
-    }
-    e.target.value = '';
-  };
+  r.onload = () => { try { const d = JSON.parse(r.result); if (!Array.isArray(d)) throw Error(); library = d; saveState(); renderAdmin(); showToast('Backup imported!'); } catch { showToast('Invalid JSON.', 'error'); } e.target.value = ''; };
   r.readAsText(file);
 }
 
-/* ==================== INIT ==================== */
 document.getElementById('year').textContent = new Date().getFullYear();
 renderPublic();
 </script>
